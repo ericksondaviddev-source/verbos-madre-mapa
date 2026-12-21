@@ -1,0 +1,158 @@
+{
+  "reglaDominio": "Pieza dominada = hacerla sin ayuda, sin guion y poder enseñarla; se marca tras 2 pruebas en días distintos.",
+  "posicion": {
+    "nivel": "A2",
+    "estado": "sólido",
+    "empuja": "B1",
+    "piezasHastaB1": 7
+  },
+  "piezaFrente": {
+    "texto": "Presentarme y mi trabajo en 1 minuto sin guion",
+    "puente": "A2 → B1",
+    "prueba": "grabarla sin guion, repetirla otro día sin ayuda y poder explicarla/enseñarla"
+  },
+  "niveles": [
+    {
+      "code": "A1",
+      "nombre": "Sobrevivir",
+      "palabras": "~500 palabras",
+      "estado": "cerrado",
+      "estadoTexto": "CERRADO",
+      "piezas": [
+        {
+          "texto": "Presentarse: name, from, job, age",
+          "estado": "dominada"
+        },
+        {
+          "texto": "Be / have / want / need / like + noun",
+          "estado": "dominada"
+        },
+        {
+          "texto": "Números, días, horas, precios",
+          "estado": "dominada"
+        },
+        {
+          "texto": "Pedir comida y cosas: Can I have...? How much is...?",
+          "estado": "dominada"
+        },
+        {
+          "texto": "Familia y casa: this is my...",
+          "estado": "dominada"
+        },
+        {
+          "texto": "Rutina presente simple: I get up, I work, I train",
+          "estado": "dominada"
+        }
+      ]
+    },
+    {
+      "code": "A2",
+      "nombre": "Vida diaria",
+      "palabras": "~1.000–1.500 palabras",
+      "estado": "actual",
+      "estadoTexto": "SÓLIDO · EN PROCESO",
+      "pin": "Tú estás aquí · A2 sólido empujando a B1",
+      "piezas": [
+        {
+          "texto": "Pasado simple: went, saw, did, was + yesterday/last week",
+          "estado": "proceso"
+        },
+        {
+          "texto": "Planes: I'm going to / I want to",
+          "estado": "proceso"
+        },
+        {
+          "texto": "Comparar: bigger, better, more than",
+          "estado": "proceso"
+        },
+        {
+          "texto": "Contar tu semana y tu trabajo sin guion",
+          "estado": "proceso"
+        },
+        {
+          "texto": "Chunks GET (45) usados en frase propia",
+          "estado": "proceso"
+        },
+        {
+          "texto": "Preguntas: Where/When/Why/How long...?",
+          "estado": "proceso"
+        }
+      ]
+    },
+    {
+      "code": "B1",
+      "nombre": "Defenderte solo",
+      "palabras": "~2.500 palabras",
+      "estado": "pendiente",
+      "estadoTexto": "PENDIENTE · META CORTA",
+      "salto": "Salto desde A2 · 7 piezas",
+      "piezas": [
+        {
+          "texto": "Contar una historia completa: primero, después, al final (first, then, finally)",
+          "estado": "pendiente"
+        },
+        {
+          "texto": "Opiniones con razones: I think... because... / so / but",
+          "estado": "pendiente"
+        },
+        {
+          "texto": "Condicional simple: If I have money, I will...",
+          "estado": "pendiente"
+        },
+        {
+          "texto": "Verbos madre completos: TAKE, MAKE, PUT, GO, COME en chunks",
+          "estado": "pendiente"
+        },
+        {
+          "texto": "Entender video/conversación normal sin subtítulos (idea general)",
+          "estado": "pendiente"
+        },
+        {
+          "texto": "Conversar 10 min sin guion de tema no preparado",
+          "estado": "pendiente"
+        },
+        {
+          "texto": "Resolver: cita, reclamo, entrevista simple, atender cliente",
+          "estado": "pendiente"
+        }
+      ]
+    },
+    {
+      "code": "B2",
+      "nombre": "Trabajar en inglés",
+      "palabras": "~4.000 palabras",
+      "estado": "pendiente",
+      "estadoTexto": "PENDIENTE",
+      "piezas": [
+        {
+          "texto": "Argumentar a favor/en contra con fluidez",
+          "estado": "pendiente"
+        },
+        {
+          "texto": "Reunión de trabajo entera en inglés",
+          "estado": "pendiente"
+        },
+        {
+          "texto": "Escribir correos y textos claros",
+          "estado": "pendiente"
+        },
+        {
+          "texto": "Entender películas y reuniones sin esfuerzo grande",
+          "estado": "pendiente"
+        }
+      ]
+    }
+  ],
+  "metaAnios": "C1 · Precisión (~8.000 palabras) — solo mención como meta de años, sin piezas en este mockup.",
+  "enlacesVisuales": [
+    "GET",
+    "TAKE",
+    "MAKE",
+    "GO",
+    "DO",
+    "PUT",
+    "HAVE",
+    "COME",
+    "CONTRACTIONS"
+  ]
+}

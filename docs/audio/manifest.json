@@ -1,0 +1,426 @@
+{
+  "lines": [
+    {
+      "storyId": "get-story-1",
+      "lineId": "l1",
+      "text": "On Saturdays, I get up early while the street is still quiet."
+    },
+    {
+      "storyId": "get-story-1",
+      "lineId": "l2",
+      "text": "I make strong coffee, get ready slowly, and pack a small notebook."
+    },
+    {
+      "storyId": "get-story-1",
+      "lineId": "l3",
+      "text": "When my friend texts me, \"Let's get going!\", I grab my keys and walk down to the pier."
+    },
+    {
+      "storyId": "get-story-1",
+      "lineId": "l4",
+      "text": "We usually get to the ferry five minutes before it leaves."
+    },
+    {
+      "storyId": "get-story-1",
+      "lineId": "l5",
+      "text": "At first I used to confuse the dock signs, but now I get it right away."
+    },
+    {
+      "storyId": "get-story-1",
+      "lineId": "l6",
+      "text": "By noon we get back with warm bread, and we always get home before the afternoon heat."
+    },
+    {
+      "storyId": "get-story-1",
+      "lineId": "l7",
+      "text": "I used to get nervous at the dock, but I get over it with a slow breath."
+    },
+    {
+      "storyId": "get-story-1",
+      "lineId": "l8",
+      "text": "We get off at the market stop and walk the last bit to the water."
+    },
+    {
+      "storyId": "get-story-1",
+      "lineId": "l9",
+      "text": "When the sky turns grey, we get in before the first drops fall."
+    },
+    {
+      "storyId": "get-story-1",
+      "lineId": "l10",
+      "text": "After lunch we get out of the little shop and sit by the pier again."
+    },
+    {
+      "storyId": "get-story-1",
+      "lineId": "l11",
+      "text": "We get on the small boat with a smile, even if the sea is a little rough."
+    },
+    {
+      "storyId": "get-story-1",
+      "lineId": "l12",
+      "text": "By sunset we get home, take off our shoes, and let the day slow down."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l1",
+      "text": "On the bus, I get along with the driver and we get around the old streets."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l2",
+      "text": "We get away for the day and get back to the office before dinner."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l3",
+      "text": "With a few words of Spanish we get by, even when we get dressed in a hurry."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l4",
+      "text": "We get into the little museum and get lost in the old photos."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l5",
+      "text": "A delay can make anyone get mad, but the mood gets better with coffee."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l6",
+      "text": "By evening the wind gets worse and the café gets cold."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l7",
+      "text": "It gets dark early, so we get tired after one long walk."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l8",
+      "text": "The kids get hungry and get sleepy before the bus comes."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l9",
+      "text": "I get by with a smile when I get lost in the market."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l10",
+      "text": "We get away from the noise and get back to the quiet street."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l11",
+      "text": "The mood gets better when we get into the water."
+    },
+    {
+      "storyId": "get-story-2",
+      "lineId": "l12",
+      "text": "We get tired, get hungry, and still get along."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l1",
+      "text": "After the storm we get well, we help the ones who get hurt, and we get stuck in traffic."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l2",
+      "text": "The café gets busy, so we get clean, get dry, and get changed before dinner."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l3",
+      "text": "We get moving, get talking, and get back in before the rain."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l4",
+      "text": "I get up to mischief, then get down to work at the little table."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l5",
+      "text": "She gets on with the crew and we get out of the rain under the bridge."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l6",
+      "text": "We get through the afternoon and get together by the pier."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l7",
+      "text": "You get used to the sound of the sea after a slow week."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l8",
+      "text": "We get dry, get changed, and get moving again."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l9",
+      "text": "I get down to work and get through the list."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l10",
+      "text": "We get together and get talking about the storm."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l11",
+      "text": "Nobody gets hurt when we get out of the water in time."
+    },
+    {
+      "storyId": "get-story-3",
+      "lineId": "l12",
+      "text": "You get used to it, and the crew gets on with the day."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l1",
+      "text": "Where do you get off? — We get off at the market."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l2",
+      "text": "How do you get to the pier? — We get to the pier on foot."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l3",
+      "text": "Do you get it now? — Yes, I get it."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l4",
+      "text": "What time do you get up? — I get up at seven."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l5",
+      "text": "Do you get ready fast? — No, I get ready slowly."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l6",
+      "text": "When do you get back? — I get back at noon."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l7",
+      "text": "Do you get home before dark? — Yes, I get home at six."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l8",
+      "text": "How do you get over a bad day? — I get over it with coffee."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l9",
+      "text": "Where can we get in? — We get in through the side door."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l10",
+      "text": "Should we get out of the sun? — Yes, let's get out."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l11",
+      "text": "Do you get along with the crew? — Yes, we get along."
+    },
+    {
+      "storyId": "get-story-4",
+      "lineId": "l12",
+      "text": "Are you ready to get going? — Yes, let's get going."
+    }
+  ],
+  "chunks": [
+    {
+      "id": "get-up",
+      "phrase": "get up"
+    },
+    {
+      "id": "get-ready",
+      "phrase": "get ready"
+    },
+    {
+      "id": "get-going",
+      "phrase": "get going"
+    },
+    {
+      "id": "get-to",
+      "phrase": "get to"
+    },
+    {
+      "id": "get-it",
+      "phrase": "get it"
+    },
+    {
+      "id": "get-back",
+      "phrase": "get back"
+    },
+    {
+      "id": "get-home",
+      "phrase": "get home"
+    },
+    {
+      "id": "get-over",
+      "phrase": "get over"
+    },
+    {
+      "id": "get-off",
+      "phrase": "get off"
+    },
+    {
+      "id": "get-in",
+      "phrase": "get in"
+    },
+    {
+      "id": "get-out",
+      "phrase": "get out"
+    },
+    {
+      "id": "get-on",
+      "phrase": "get on"
+    },
+    {
+      "id": "get-along",
+      "phrase": "get along"
+    },
+    {
+      "id": "get-around",
+      "phrase": "get around"
+    },
+    {
+      "id": "get-away",
+      "phrase": "get away"
+    },
+    {
+      "id": "get-back-to",
+      "phrase": "get back to"
+    },
+    {
+      "id": "get-by",
+      "phrase": "get by"
+    },
+    {
+      "id": "get-dressed",
+      "phrase": "get dressed"
+    },
+    {
+      "id": "get-into",
+      "phrase": "get into"
+    },
+    {
+      "id": "get-lost",
+      "phrase": "get lost"
+    },
+    {
+      "id": "get-mad",
+      "phrase": "get mad"
+    },
+    {
+      "id": "get-better",
+      "phrase": "get better"
+    },
+    {
+      "id": "get-worse",
+      "phrase": "get worse"
+    },
+    {
+      "id": "get-cold",
+      "phrase": "get cold"
+    },
+    {
+      "id": "get-dark",
+      "phrase": "get dark"
+    },
+    {
+      "id": "get-tired",
+      "phrase": "get tired"
+    },
+    {
+      "id": "get-hungry",
+      "phrase": "get hungry"
+    },
+    {
+      "id": "get-sleepy",
+      "phrase": "get sleepy"
+    },
+    {
+      "id": "get-well",
+      "phrase": "get well"
+    },
+    {
+      "id": "get-hurt",
+      "phrase": "get hurt"
+    },
+    {
+      "id": "get-stuck",
+      "phrase": "get stuck"
+    },
+    {
+      "id": "get-busy",
+      "phrase": "get busy"
+    },
+    {
+      "id": "get-clean",
+      "phrase": "get clean"
+    },
+    {
+      "id": "get-dry",
+      "phrase": "get dry"
+    },
+    {
+      "id": "get-changed",
+      "phrase": "get changed"
+    },
+    {
+      "id": "get-moving",
+      "phrase": "get moving"
+    },
+    {
+      "id": "get-talking",
+      "phrase": "get talking"
+    },
+    {
+      "id": "get-back-in",
+      "phrase": "get back in"
+    },
+    {
+      "id": "get-up-to",
+      "phrase": "get up to"
+    },
+    {
+      "id": "get-down-to",
+      "phrase": "get down to"
+    },
+    {
+      "id": "get-on-with",
+      "phrase": "get on with"
+    },
+    {
+      "id": "get-out-of",
+      "phrase": "get out of"
+    },
+    {
+      "id": "get-through",
+      "phrase": "get through"
+    },
+    {
+      "id": "get-together",
+      "phrase": "get together"
+    },
+    {
+      "id": "get-used-to",
+      "phrase": "get used to"
+    }
+  ]
+}

@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFF8EC" />
+    <script>
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem('verbos_madre_get_v1') || '{}');
+          var dark = typeof saved.darkEnabled === 'boolean'
+            ? saved.darkEnabled
+            : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) document.documentElement.classList.add('dark');
+        } catch (e) { /* tema claro por defecto */ }
+      })();
+    </script>
+    <title>Verbos Madre · Nivel GET</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230E7C86'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%23FFF8EC'/%3E%3Cpath d='M32 21l3.1 6.7 7.3 1-5.3 5.1 1.3 7.2L32 37.5 25.6 41l1.3-7.2-5.3-5.1 7.3-1z' fill='%23FF7A59'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="description" content="Aprende inglés vivo con verbos madre: historias lentas, caza de chunks y frase propia." />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <meta property="og:title" content="Verbos Madre · Nivel GET" />
+    <meta property="og:description" content="Historias lentas, caza de chunks y frase propia con GET." />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="bg-sand text-ink antialiased selection:bg-coral/25 selection:text-ink">
+    <div id="app" x-data="verboMadreApp()" x-init="init()" class="min-h-dvh flex flex-col items-center">
+      <!-- Shell móvil centrado con aire costeño -->
+      <div class="w-full max-w-[440px] lg:max-w-[720px] min-h-dvh flex flex-col relative bg-sand sm:shadow-[0_24px_70px_-20px_rgba(14,124,134,0.18)] sm:border-x sm:border-sea/10 overflow-x-hidden">
+        <!-- Top Bar persistente -->
+        <header class="sticky top-0 z-30 backdrop-blur-md bg-sand/90 border-b border-sea/10 px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <template x-if="view === 'level'">
+              <button
+                type="button"
+                @click="goToMap()"
+                class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sand-card border border-sea/15 text-sea hover:bg-sea/10 active:scale-95 transition"
+                aria-label="Volver al mapa"
+              >
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </button>
+            </template>
+            <template x-if="view === 'map'">
+              <div class="w-9 h-9 rounded-full bg-sea text-sand flex items-center justify-center shadow-sm shrink-0">
+                <i data-lucide="compass" class="w-4 h-4"></i>
+              </div>
+            </template>
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-sea/80 leading-none">
+                Verbos Madre
+              </p>
+              <h1 class="font-display text-lg font-semibold text-ink truncate leading-tight mt-0.5" x-text="view === 'mymap' ? 'Mi mapa · A1→B2' : (view === 'map' ? 'Luz Costeña · Ruta v1' : ('Nivel ' + activeLevel.num + ' · Familia ' + activeLevel.verb))"></h1>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <!-- Badge de estrella si completado -->
+            <div
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border transition-all"
+              :class="totalCompletedCount() > 0 ? 'bg-coral/15 border-coral/40 text-ink' : 'bg-sand-card border-sea/15 text-ink/60'"
+            >
+              <i
+                data-lucide="star"
+                class="w-3.5 h-3.5"
+                :class="totalCompletedCount() > 0 ? 'text-coral fill-coral' : 'text-sea/40'"
+              ></i>
+              <span x-text="totalCompletedCount() + ' / ' + totalStoriesAll"></span>
+            </div>
+
+            <!-- Control de sonido ED-Dev -->
+            <button
+              type="button"
+              @click="toggleSound()"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sand-card border border-sea/15 text-sea hover:bg-sea/10 active:scale-95 transition"
+              :aria-label="soundEnabled ? 'Silenciar sonidos' : 'Activar sonidos'"
+              :title="soundEnabled ? 'Sonido ED-Dev activo' : 'Sonido silenciado'"
+            >
+              <span x-show="soundEnabled"><i data-lucide="volume-2" class="w-4 h-4"></i></span>
+              <span x-show="!soundEnabled"><i data-lucide="volume-x" class="w-4 h-4 text-ink/60"></i></span>
+            </button>
+            <button
+              type="button"
+              @click="toggleTheme()"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-sand-card border border-sea/15 text-sea hover:bg-sea/10 active:scale-95 transition"
+              :aria-label="darkEnabled ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+              :title="darkEnabled ? 'Tema claro' : 'Tema oscuro'"
+            >
+              <span x-show="!darkEnabled"><i data-lucide="moon" class="w-4 h-4"></i></span>
+              <span x-show="darkEnabled"><i data-lucide="sun" class="w-4 h-4"></i></span>
+            </button>
+          </div>
+        </header>
+
+        <!-- VISTA 1: PANTALLA MAPA (GET -> TAKE -> MAKE) -->
+        <main x-show="view === 'map'" x-cloak class="flex-1 flex flex-col px-4 pt-5 pb-10">
+          <!-- Hero editorial compacto -->
+          <section class="map-reveal rounded-3xl bg-sand-card border border-sea/12 p-5 shadow-[0_10px_30px_-16px_rgba(14,124,134,0.16)] mb-6 relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-sea/8 pointer-events-none"></div>
+            <div class="absolute -right-2 bottom-2 w-12 h-12 rounded-full bg-coral/10 pointer-events-none"></div>
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-sea bg-sea/10 px-2.5 py-1 rounded-full">
+              <i data-lucide="sparkles" class="w-3 h-3 text-coral"></i>
+              <span>Pieza 1 · Familia GET</span>
+            </span>
+            <h2 class="font-display text-[26px] leading-[1.12] font-semibold text-ink mt-3">
+              Domina el inglés vivo desde los <span class="italic text-sea">verbos madre</span>.
+            </h2>
+            <button type="button" @click="goToMiMapa()" class="mm-open-btn mt-3 inline-flex items-center gap-2 rounded-full bg-sea px-4 py-2.5 text-xs font-bold text-sand hover:bg-sea-dark active:scale-95 transition">
+              <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+              Ver mi mapa A1 → B2
+            </button>
+            <p class="text-sm text-ink/75 mt-2 leading-relaxed">
+              Escucha una historia lenta, caza los chunks cotidianos de cada verbo madre, escribe tu frase y gana tu estrella.
+            </p>
+          </section>
+
+          <!-- Camino de niveles: GET -> TAKE -> MAKE -->
+          <section aria-label="Camino de niveles" class="relative flex-1 flex flex-col">
+            <div class="flex items-center justify-between mb-3 px-1">
+              <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-sea/80">Mapa de la isla</h3>
+              <span class="text-xs text-ink/60" x-text="levelCompletedCount(levelById('get')) + ' / 4 historias GET completadas'"></span>
+            </div>
+
+            <div class="relative pl-6 space-y-5">
+              <!-- Línea conectora vertical del camino -->
+              <div class="absolute left-[12.5px] top-8 bottom-10 w-[3px] rounded-full bg-sea/15 overflow-hidden">
+                <div
+                  class="w-full bg-sea transition-all duration-700"
+                  :style="levelComplete('get') ? 'height: 38%' : 'height: 16%'"
+                ></div>
+              </div>
+
+              <!-- NODO 1: GET (Jugable) -->
+              <article class="map-reveal relative">
+                <div
+                  class="absolute -left-6 top-7 w-7 h-7 rounded-full border-[3px] flex items-center justify-center z-10 transition-colors"
+                  :class="levelComplete('get') ? 'bg-coral border-sand text-sand shadow-sm' : 'bg-sea border-sand text-sand shadow-sm'"
+                >
+                  <span x-show="!levelComplete('get')"><i data-lucide="play" class="w-3 h-3 fill-current ml-0.5"></i></span>
+                  <span x-show="levelComplete('get')"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span>
+                </div>
+
+                <div
+                  class="rounded-3xl border-2 p-5 transition-all bg-sand-card shadow-[0_14px_34px_-18px_rgba(14,124,134,0.28)]"
+                  :class="levelComplete('get') ? 'border-coral/60' : 'border-sea'"
+                >
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-sea text-sand">
+                          Nivel 01
+                        </span>
+                        <span
+                          class="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                          :class="levelComplete('get') ? 'bg-coral/15 text-ink' : 'bg-sea/10 text-sea'"
+                          x-text="levelComplete('get') ? '★ Nivel completado' : 'Disponible ahora'"
+                        ></span>
+                      </div>
+                      <h4 class="font-display text-3xl font-bold text-ink mt-2 tracking-tight">GET</h4>
+                      <p class="text-sm text-ink/75 mt-1">
+                        Historia <span x-text="levelDisplayIndex(levelById('get')) + 1"></span>: <em x-text="levelDisplayStory(levelById('get')).title"></em>
+                      </p>
+                    </div>
+                    <div
+                      class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
+                      :class="levelComplete('get') ? 'bg-coral/15 border-coral/35 text-coral' : 'bg-sea/10 border-sea/20 text-sea'"
+                    >
+                      <i data-lucide="star" class="w-6 h-6" :class="levelComplete('get') ? 'fill-coral text-coral' : 'text-sea/45'"></i>
+                    </div>
+                  </div>
+
+                  <!-- Mini barra de progreso del nivel -->
+                  <div class="mt-4 pt-3.5 border-t border-sea/10 flex items-center justify-between text-xs text-ink/70">
+                    <span>Chunks cazados: <strong class="text-sea" x-text="levelHuntedTotal(levelById('get')) + ' / ' + levelById('get').chunks.length"></strong></span>
+                    <span x-show="progress.storyProgress?.[levelDisplayStory(levelById('get')).id]?.mySentence" class="text-sea font-medium">Frase guardada ✓</span>
+                    <span x-show="!progress.mySentence">Story → Hunt → Sentence</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    @click="enterGetLevel()"
+                    class="mt-4 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-sm cursor-pointer"
+                    :class="levelComplete('get') ? 'bg-sea text-sand hover:bg-sea-dark' : 'bg-coral text-sand hover:brightness-95'"
+                  >
+                    <span x-text="levelComplete('get') ? 'Repasar Nivel GET' : 'Jugar Nivel GET'"></span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </article>
+
+              <!-- NODO 2: TAKE (Jugable) -->
+              <article class="map-reveal relative">
+                <div
+                  class="absolute -left-6 top-7 w-7 h-7 rounded-full border-[3px] flex items-center justify-center z-10 transition-colors"
+                  :class="levelComplete('take') ? 'bg-coral border-sand text-sand shadow-sm' : 'bg-sea border-sand text-sand shadow-sm'"
+                >
+                  <span x-show="!levelComplete('take')"><i data-lucide="play" class="w-3 h-3 fill-current ml-0.5"></i></span>
+                  <span x-show="levelComplete('take')"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span>
+                </div>
+
+                <div
+                  class="rounded-3xl border-2 p-5 transition-all bg-sand-card shadow-[0_14px_34px_-18px_rgba(14,124,134,0.28)]"
+                  :class="levelComplete('take') ? 'border-coral/60' : 'border-sea'"
+                >
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-sea text-sand">
+                          Nivel 02
+                        </span>
+                        <span
+                          class="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                          :class="levelComplete('take') ? 'bg-coral/15 text-ink' : 'bg-sea/10 text-sea'"
+                          x-text="levelComplete('take') ? '★ Nivel completado' : 'Disponible ahora'"
+                        ></span>
+                      </div>
+                      <h4 class="font-display text-3xl font-bold text-ink mt-2 tracking-tight">TAKE</h4>
+                      <p class="text-sm text-ink/75 mt-1">
+                        <span x-text="levelById('take').stories.length"></span> historias en la ciudad · <span x-text="levelById('take').chunks.length"></span> chunks
+                      </p>
+                    </div>
+                    <div
+                      class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
+                      :class="levelComplete('take') ? 'bg-coral/15 border-coral/35 text-coral' : 'bg-sea/10 border-sea/20 text-sea'"
+                    >
+                      <i data-lucide="star" class="w-6 h-6" :class="levelComplete('take') ? 'fill-coral text-coral' : 'text-sea/45'"></i>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3.5 border-t border-sea/10 flex items-center justify-between text-xs text-ink/70">
+                    <span>Estrellas: <strong class="text-sea" x-text="levelCompletedCount(levelById('take')) + ' / ' + levelById('take').stories.length"></strong></span>
+                    <span>Bus → Oficina → Mercado → Casa</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    @click="enterLevel('take')"
+                    class="mt-4 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-sm cursor-pointer"
+                    :class="levelComplete('take') ? 'bg-sea text-sand hover:bg-sea-dark' : 'bg-coral text-sand hover:brightness-95'"
+                  >
+                    <span x-text="levelComplete('take') ? 'Repasar Nivel TAKE' : 'Jugar Nivel TAKE'"></span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </article>
+
+              <!-- NODO 3: MAKE (Jugable) -->
+              <article class="map-reveal relative">
+                <div
+                  class="absolute -left-6 top-7 w-7 h-7 rounded-full border-[3px] flex items-center justify-center z-10 transition-colors"
+                  :class="levelComplete('make') ? 'bg-coral border-sand text-sand shadow-sm' : 'bg-sea border-sand text-sand shadow-sm'"
+                >
+                  <span x-show="!levelComplete('make')"><i data-lucide="play" class="w-3 h-3 fill-current ml-0.5"></i></span>
+                  <span x-show="levelComplete('make')"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span>
+                </div>
+
+                <div
+                  class="rounded-3xl border-2 p-5 transition-all bg-sand-card shadow-[0_14px_34px_-18px_rgba(14,124,134,0.28)]"
+                  :class="levelComplete('make') ? 'border-coral/60' : 'border-sea'"
+                >
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-sea text-sand">
+                          Nivel 03
+                        </span>
+                        <span
+                          class="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                          :class="levelComplete('make') ? 'bg-coral/15 text-ink' : 'bg-sea/10 text-sea'"
+                          x-text="levelComplete('make') ? '★ Nivel completado' : 'Disponible ahora'"
+                        ></span>
+                      </div>
+                      <h4 class="font-display text-3xl font-bold text-ink mt-2 tracking-tight">MAKE</h4>
+                      <p class="text-sm text-ink/75 mt-1">
+                        <span x-text="levelById('make').stories.length"></span> historias con Marta y Don Luis · <span x-text="levelById('make').chunks.length"></span> chunks
+                      </p>
+                    </div>
+                    <div
+                      class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
+                      :class="levelComplete('make') ? 'bg-coral/15 border-coral/35 text-coral' : 'bg-sea/10 border-sea/20 text-sea'"
+                    >
+                      <i data-lucide="star" class="w-6 h-6" :class="levelComplete('make') ? 'fill-coral text-coral' : 'text-sea/45'"></i>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3.5 border-t border-sea/10 flex items-center justify-between text-xs text-ink/70">
+                    <span>Estrellas: <strong class="text-sea" x-text="levelCompletedCount(levelById('make')) + ' / ' + levelById('make').stories.length"></strong></span>
+                    <span>Casa → Proyecto → Feria → Fiesta</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    @click="enterLevel('make')"
+                    class="mt-4 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-sm cursor-pointer"
+                    :class="levelComplete('make') ? 'bg-sea text-sand hover:bg-sea-dark' : 'bg-coral text-sand hover:brightness-95'"
+                  >
+                    <span x-text="levelComplete('make') ? 'Repasar Nivel MAKE' : 'Jugar Nivel MAKE'"></span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </article>
+              <!-- NODO 4: GO (Jugable) -->
+              <article class="map-reveal relative">
+                <div
+                  class="absolute -left-6 top-7 w-7 h-7 rounded-full border-[3px] flex items-center justify-center z-10 transition-colors"
+                  :class="levelComplete('go') ? 'bg-coral border-sand text-sand shadow-sm' : 'bg-sea border-sand text-sand shadow-sm'"
+                >
+                  <span x-show="!levelComplete('go')"><i data-lucide="play" class="w-3 h-3 fill-current ml-0.5"></i></span>
+                  <span x-show="levelComplete('go')"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span>
+                </div>
+
+                <div
+                  class="rounded-3xl border-2 p-5 transition-all bg-sand-card shadow-[0_14px_34px_-18px_rgba(14,124,134,0.28)]"
+                  :class="levelComplete('go') ? 'border-coral/60' : 'border-sea'"
+                >
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-sea text-sand">
+                          Nivel 04
+                        </span>
+                        <span
+                          class="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                          :class="levelComplete('go') ? 'bg-coral/15 text-ink' : 'bg-sea/10 text-sea'"
+                          x-text="levelComplete('go') ? '★ Nivel completado' : 'Disponible ahora'"
+                        ></span>
+                      </div>
+                      <h4 class="font-display text-3xl font-bold text-ink mt-2 tracking-tight">GO</h4>
+                      <p class="text-sm text-ink/75 mt-1">
+                        <span x-text="levelById('go').stories.length"></span> historias de viajes y paseos · <span x-text="levelById('go').chunks.length"></span> chunks
+                      </p>
+                    </div>
+                    <div
+                      class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
+                      :class="levelComplete('go') ? 'bg-coral/15 border-coral/35 text-coral' : 'bg-sea/10 border-sea/20 text-sea'"
+                    >
+                      <i data-lucide="star" class="w-6 h-6" :class="levelComplete('go') ? 'fill-coral text-coral' : 'text-sea/45'"></i>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3.5 border-t border-sea/10 flex items-center justify-between text-xs text-ink/70">
+                    <span>Estrellas: <strong class="text-sea" x-text="levelCompletedCount(levelById('go')) + ' / ' + levelById('go').stories.length"></strong></span>
+                    <span>Trabajo → Costa → Colina → Mercado</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    @click="enterLevel('go')"
+                    class="mt-4 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:brightness-95 active:scale-[0.98] transition cursor-pointer"
+                    :class="levelComplete('go') ? 'bg-sea text-sand hover:bg-sea-dark' : 'bg-coral text-sand hover:brightness-95'"
+                  >
+                    <span x-text="levelComplete('go') ? 'Repasar Nivel GO' : 'Jugar Nivel GO'"></span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </article>
+              <!-- NODO 5: DO (Jugable) -->
+              <article class="map-reveal relative">
+                <div
+                  class="absolute -left-6 top-7 w-7 h-7 rounded-full border-[3px] flex items-center justify-center z-10 transition-colors"
+                  :class="levelComplete('do') ? 'bg-coral border-sand text-sand shadow-sm' : 'bg-sea border-sand text-sand shadow-sm'"
+                >
+                  <span x-show="!levelComplete('do')"><i data-lucide="play" class="w-3 h-3 fill-current ml-0.5"></i></span>
+                  <span x-show="levelComplete('do')"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span>
+                </div>
+
+                <div
+                  class="rounded-3xl border-2 p-5 transition-all bg-sand-card shadow-[0_14px_34px_-18px_rgba(14,124,134,0.28)]"
+                  :class="levelComplete('do') ? 'border-coral/60' : 'border-sea'"
+                >
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-sea text-sand">
+                          Nivel 05
+                        </span>
+                        <span
+                          class="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                          :class="levelComplete('do') ? 'bg-coral/15 text-ink' : 'bg-sea/10 text-sea'"
+                          x-text="levelComplete('do') ? '★ Nivel completado' : 'Disponible ahora'"
+                        ></span>
+                      </div>
+                      <h4 class="font-display text-3xl font-bold text-ink mt-2 tracking-tight">DO</h4>
+                      <p class="text-sm text-ink/75 mt-1">
+                        <span x-text="levelById('do').stories.length"></span> historias de la casa y el trabajo · <span x-text="levelById('do').chunks.length"></span> chunks
+                      </p>
+                    </div>
+                    <div
+                      class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
+                      :class="levelComplete('do') ? 'bg-coral/15 border-coral/35 text-coral' : 'bg-sea/10 border-sea/20 text-sea'"
+                    >
+                      <i data-lucide="star" class="w-6 h-6" :class="levelComplete('do') ? 'fill-coral text-coral' : 'text-sea/45'"></i>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3.5 border-t border-sea/10 flex items-center justify-between text-xs text-ink/70">
+                    <span>Estrellas: <strong class="text-sea" x-text="levelCompletedCount(levelById('do')) + ' / ' + levelById('do').stories.length"></strong></span>
+                    <span>Casa → Oficina → Mercado → Estudio</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    @click="enterLevel('do')"
+                    class="mt-4 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:brightness-95 active:scale-[0.98] transition cursor-pointer"
+                    :class="levelComplete('do') ? 'bg-sea text-sand hover:bg-sea-dark' : 'bg-coral text-sand hover:brightness-95'"
+                  >
+                    <span x-text="levelComplete('do') ? 'Repasar Nivel DO' : 'Jugar Nivel DO'"></span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </article>
+              <!-- NODO 6: PUT (Jugable) -->
+              <article class="map-reveal relative">
+                <div
+                  class="absolute -left-6 top-7 w-7 h-7 rounded-full border-[3px] flex items-center justify-center z-10 transition-colors"
+                  :class="levelComplete('put') ? 'bg-coral border-sand text-sand shadow-sm' : 'bg-sea border-sand text-sand shadow-sm'"
+                >
+                  <span x-show="!levelComplete('put')"><i data-lucide="play" class="w-3 h-3 fill-current ml-0.5"></i></span>
+                  <span x-show="levelComplete('put')"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span>
+                </div>
+
+                <div
+                  class="rounded-3xl border-2 p-5 transition-all bg-sand-card shadow-[0_14px_34px_-18px_rgba(14,124,134,0.28)]"
+                  :class="levelComplete('put') ? 'border-coral/60' : 'border-sea'"
+                >
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-sea text-sand">
+                          Nivel 06
+                        </span>
+                        <span
+                          class="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                          :class="levelComplete('put') ? 'bg-coral/15 text-ink' : 'bg-sea/10 text-sea'"
+                          x-text="levelComplete('put') ? '★ Nivel completado' : 'Disponible ahora'"
+                        ></span>
+                      </div>
+                      <h4 class="font-display text-3xl font-bold text-ink mt-2 tracking-tight">PUT</h4>
+                      <p class="text-sm text-ink/75 mt-1">
+                        <span x-text="levelById('put').stories.length"></span> historias de poner, guardar y ordenar · <span x-text="levelById('put').chunks.length"></span> chunks
+                      </p>
+                    </div>
+                    <div
+                      class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
+                      :class="levelComplete('put') ? 'bg-coral/15 border-coral/35 text-coral' : 'bg-sea/10 border-sea/20 text-sea'"
+                    >
+                      <i data-lucide="star" class="w-6 h-6" :class="levelComplete('put') ? 'fill-coral text-coral' : 'text-sea/45'"></i>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3.5 border-t border-sea/10 flex items-center justify-between text-xs text-ink/70">
+                    <span>Estrellas: <strong class="text-sea" x-text="levelCompletedCount(levelById('put')) + ' / ' + levelById('put').stories.length"></strong></span>
+                    <span>Mañana → Oficina → Mudanza → Semana</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    @click="enterLevel('put')"
+                    class="mt-4 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:brightness-95 active:scale-[0.98] transition cursor-pointer"
+                    :class="levelComplete('put') ? 'bg-sea text-sand hover:bg-sea-dark' : 'bg-coral text-sand hover:brightness-95'"
+                  >
+                    <span x-text="levelComplete('put') ? 'Repasar Nivel PUT' : 'Jugar Nivel PUT'"></span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </article>
+              <!-- NODO 7: HAVE (Jugable) -->
+              <article class="map-reveal relative">
+                <div
+                  class="absolute -left-6 top-7 w-7 h-7 rounded-full border-[3px] flex items-center justify-center z-10 transition-colors"
+                  :class="levelComplete('have') ? 'bg-coral border-sand text-sand shadow-sm' : 'bg-sea border-sand text-sand shadow-sm'"
+                >
+                  <span x-show="!levelComplete('have')"><i data-lucide="play" class="w-3 h-3 fill-current ml-0.5"></i></span>
+                  <span x-show="levelComplete('have')"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span>
+                </div>
+
+                <div
+                  class="rounded-3xl border-2 p-5 transition-all bg-sand-card shadow-[0_14px_34px_-18px_rgba(14,124,134,0.28)]"
+                  :class="levelComplete('have') ? 'border-coral/60' : 'border-sea'"
+                >
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-sea text-sand">
+                          Nivel 07
+                        </span>
+                        <span
+                          class="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                          :class="levelComplete('have') ? 'bg-coral/15 text-ink' : 'bg-sea/10 text-sea'"
+                          x-text="levelComplete('have') ? '★ Nivel completado' : 'Disponible ahora'"
+                        ></span>
+                      </div>
+                      <h4 class="font-display text-3xl font-bold text-ink mt-2 tracking-tight">HAVE</h4>
+                      <p class="text-sm text-ink/75 mt-1">
+                        <span x-text="levelById('have').stories.length"></span> historias de comidas, pausas y buenos ratos · <span x-text="levelById('have').chunks.length"></span> chunks
+                      </p>
+                    </div>
+                    <div
+                      class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
+                      :class="levelComplete('have') ? 'bg-coral/15 border-coral/35 text-coral' : 'bg-sea/10 border-sea/20 text-sea'"
+                    >
+                      <i data-lucide="star" class="w-6 h-6" :class="levelComplete('have') ? 'fill-coral text-coral' : 'text-sea/45'"></i>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3.5 border-t border-sea/10 flex items-center justify-between text-xs text-ink/70">
+                    <span>Estrellas: <strong class="text-sea" x-text="levelCompletedCount(levelById('have')) + ' / ' + levelById('have').stories.length"></strong></span>
+                    <span>Día → Fiesta → Café → Domingo</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    @click="enterLevel('have')"
+                    class="mt-4 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:brightness-95 active:scale-[0.98] transition cursor-pointer"
+                    :class="levelComplete('have') ? 'bg-sea text-sand hover:bg-sea-dark' : 'bg-coral text-sand hover:brightness-95'"
+                  >
+                    <span x-text="levelComplete('have') ? 'Repasar Nivel HAVE' : 'Jugar Nivel HAVE'"></span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </article>
+              <!-- NODO 8: COME (Jugable) -->
+              <article class="map-reveal relative">
+                <div
+                  class="absolute -left-6 top-7 w-7 h-7 rounded-full border-[3px] flex items-center justify-center z-10 transition-colors"
+                  :class="levelComplete('come') ? 'bg-coral border-sand text-sand shadow-sm' : 'bg-sea border-sand text-sand shadow-sm'"
+                >
+                  <span x-show="!levelComplete('come')"><i data-lucide="play" class="w-3 h-3 fill-current ml-0.5"></i></span>
+                  <span x-show="levelComplete('come')"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span>
+                </div>
+
+                <div
+                  class="rounded-3xl border-2 p-5 transition-all bg-sand-card shadow-[0_14px_34px_-18px_rgba(14,124,134,0.28)]"
+                  :class="levelComplete('come') ? 'border-coral/60' : 'border-sea'"
+                >
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-sea text-sand">
+                          Nivel 08
+                        </span>
+                        <span
+                          class="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                          :class="levelComplete('come') ? 'bg-coral/15 text-ink' : 'bg-sea/10 text-sea'"
+                          x-text="levelComplete('come') ? '★ Nivel completado' : 'Disponible ahora'"
+                        ></span>
+                      </div>
+                      <h4 class="font-display text-3xl font-bold text-ink mt-2 tracking-tight">COME</h4>
+                      <p class="text-sm text-ink/75 mt-1">
+                        <span x-text="levelById('come').stories.length"></span> historias de llegadas y visitas · <span x-text="levelById('come').chunks.length"></span> chunks
+                      </p>
+                    </div>
+                    <div
+                      class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
+                      :class="levelComplete('come') ? 'bg-coral/15 border-coral/35 text-coral' : 'bg-sea/10 border-sea/20 text-sea'"
+                    >
+                      <i data-lucide="star" class="w-6 h-6" :class="levelComplete('come') ? 'fill-coral text-coral' : 'text-sea/45'"></i>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3.5 border-t border-sea/10 flex items-center justify-between text-xs text-ink/70">
+                    <span>Estrellas: <strong class="text-sea" x-text="levelCompletedCount(levelById('come')) + ' / ' + levelById('come').stories.length"></strong></span>
+                    <span>Casa → Oficina → Mercado → Visita</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    @click="enterLevel('come')"
+                    class="mt-4 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:brightness-95 active:scale-[0.98] transition cursor-pointer"
+                    :class="levelComplete('come') ? 'bg-sea text-sand hover:bg-sea-dark' : 'bg-coral text-sand hover:brightness-95'"
+                  >
+                    <span x-text="levelComplete('come') ? 'Repasar Nivel COME' : 'Jugar Nivel COME'"></span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </article>
+              <!-- NODO 9: CONTRACTIONS (Jugable) -->
+              <article class="map-reveal relative">
+                <div
+                  class="absolute -left-6 top-7 w-7 h-7 rounded-full border-[3px] flex items-center justify-center z-10 transition-colors"
+                  :class="levelComplete('contractions') ? 'bg-coral border-sand text-sand shadow-sm' : 'bg-sea border-sand text-sand shadow-sm'"
+                >
+                  <span x-show="!levelComplete('contractions')"><i data-lucide="play" class="w-3 h-3 fill-current ml-0.5"></i></span>
+                  <span x-show="levelComplete('contractions')"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span>
+                </div>
+
+                <div
+                  class="rounded-3xl border-2 p-5 transition-all bg-sand-card shadow-[0_14px_34px_-18px_rgba(14,124,134,0.28)]"
+                  :class="levelComplete('contractions') ? 'border-coral/60' : 'border-sea'"
+                >
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-[0.14em] px-2.5 py-0.5 rounded-full bg-sea text-sand">
+                          Nivel 09
+                        </span>
+                        <span
+                          class="text-xs font-semibold px-2.5 py-0.5 rounded-full"
+                          :class="levelComplete('contractions') ? 'bg-coral/15 text-ink' : 'bg-sea/10 text-sea'"
+                          x-text="levelComplete('contractions') ? '★ Nivel completado' : 'Disponible ahora'"
+                        ></span>
+                      </div>
+                      <h4 class="font-display text-3xl font-bold text-ink mt-2 tracking-tight">CONTRACTIONS</h4>
+                      <p class="text-sm text-ink/75 mt-1">
+                        <span x-text="levelById('contractions').stories.length"></span> historias del inglés rápido y hablado · <span x-text="levelById('contractions').chunks.length"></span> chunks
+                      </p>
+                    </div>
+                    <div
+                      class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border"
+                      :class="levelComplete('contractions') ? 'bg-coral/15 border-coral/35 text-coral' : 'bg-sea/10 border-sea/20 text-sea'"
+                    >
+                      <i data-lucide="star" class="w-6 h-6" :class="levelComplete('contractions') ? 'fill-coral text-coral' : 'text-sea/45'"></i>
+                    </div>
+                  </div>
+
+                  <div class="mt-4 pt-3.5 border-t border-sea/10 flex items-center justify-between text-xs text-ink/70">
+                    <span>Estrellas: <strong class="text-sea" x-text="levelCompletedCount(levelById('contractions')) + ' / ' + levelById('contractions').stories.length"></strong></span>
+                    <span>Salida → Mercado → Problema → Sábado</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    @click="enterLevel('contractions')"
+                    class="mt-4 w-full py-3.5 px-5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:brightness-95 active:scale-[0.98] transition cursor-pointer"
+                    :class="levelComplete('contractions') ? 'bg-sea text-sand hover:bg-sea-dark' : 'bg-coral text-sand hover:brightness-95'"
+                  >
+                    <span x-text="levelComplete('contractions') ? 'Repasar Nivel CONTRACTIONS' : 'Jugar Nivel CONTRACTIONS'"></span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Videos extras de YouTube (fachada: el iframe solo carga al tocar) -->
+          <section aria-label="Videos extras de YouTube" class="map-reveal mt-8">
+            <div class="flex items-center justify-between mb-3 px-1">
+              <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-sea/80">Videos extras</h3>
+              <span class="text-xs text-ink/60">Inglés real para seguir escuchando</span>
+            </div>
+            <div class="space-y-4">
+              <template x-for="video in extraVideos" :key="video.id">
+                <article class="rounded-3xl bg-sand-card border border-sea/12 overflow-hidden shadow-[0_10px_30px_-16px_rgba(14,124,134,0.16)]">
+                  <div class="relative aspect-video bg-sea-dark overflow-hidden">
+                    <template x-if="!extraLoaded(video.id)">
+                      <button
+                        type="button"
+                        @click="loadExtraVideo(video.id)"
+                        class="absolute inset-0 w-full h-full cursor-pointer group"
+                        :aria-label="'Reproducir en YouTube: ' + video.title"
+                      >
+                        <img :src="'https://i.ytimg.com/vi/' + video.id + '/hqdefault.jpg'" :alt="video.title" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+                        <span class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></span>
+                        <span class="absolute inset-0 flex items-center justify-center">
+                          <span class="w-14 h-14 rounded-full bg-coral/95 text-sand flex items-center justify-center shadow-lg transition group-active:scale-95">
+                            <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 ml-1" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                          </span>
+                        </span>
+                      </button>
+                    </template>
+                    <template x-if="extraLoaded(video.id)">
+                      <iframe class="absolute inset-0 w-full h-full" :src="'https://www.youtube-nocookie.com/embed/' + video.id + '?autoplay=1&rel=0'" :title="video.title" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </template>
+                  </div>
+                  <div class="p-4">
+                    <span class="inline-flex text-[11px] font-semibold uppercase tracking-[0.12em] text-sea bg-sea/10 px-2.5 py-1 rounded-full" x-text="video.label"></span>
+                    <h4 class="font-display text-base font-semibold text-ink leading-snug mt-2" x-text="video.title"></h4>
+                    <p class="text-xs text-ink/60 mt-1" x-show="!extraLoaded(video.id)">Toca la imagen para verlo aquí mismo.</p>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </section>
+
+          <!-- Toast discreto para niveles bloqueados -->
+          <div
+            x-show="lockedToast"
+            x-transition.opacity.duration.200ms
+            x-cloak
+            class="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 px-4 py-2.5 rounded-full bg-ink text-sand text-xs font-medium shadow-lg flex items-center gap-2 whitespace-nowrap"
+          >
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-coral"></i>
+            <span x-text="lockedToast"></span>
+          </div>
+
+          <!-- Pie discreto v1 + reset para QA -->
+          <footer class="mt-8 pt-4 border-t border-sea/10 flex items-center justify-between text-[11px] text-ink/50">
+            <span>Ruta Verbos Madre · <span x-text="totalChunksAll"></span> chunks · <a href="https://eddev.vercel.app" target="_blank" rel="noopener" class="text-sea hover:underline">eddev.vercel.app ↗</a></span>
+            <button
+              x-show="progress.huntedIds.length > 0 || progress.starEarned"
+              type="button"
+              @click="resetProgress()"
+              class="inline-flex items-center gap-1 hover:text-sea transition cursor-pointer"
+            >
+              <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+              <span>Reiniciar progreso</span>
+            </button>
+          </footer>
+        </main>
+
+        <!-- VISTA 1B: MI MAPA A1 -> B2 (filas posicion y pieza del frente) -->
+        <main x-show="view === 'mymap'" x-cloak class="flex-1 flex flex-col px-4 pt-5 pb-10">
+          <div class="mm-top flex items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-sea text-sand flex items-center justify-center shrink-0"><i data-lucide="compass" class="w-4 h-4"></i></div>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase tracking-[0.14em] text-sea leading-none">Verbos Madre</p>
+                <h1 class="font-display text-base font-semibold text-ink truncate leading-tight mt-0.5">Luz Costeña · Mi mapa</h1>
+              </div>
+            </div>
+            <button type="button" @click="goToMap()" class="inline-flex items-center gap-1.5 rounded-full border border-sea/20 bg-sand-card px-3 py-2 text-[11px] font-bold text-sea hover:bg-sea/10 transition shrink-0">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i><span>Volver</span>
+            </button>
+          </div>
+
+          <section class="mm-intro mb-4">
+            <p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-sea mb-1.5">Tu ruta · inglés A1 → B2</p>
+            <h2 class="font-display text-[30px] leading-[1.06] tracking-tight">Mi mapa <em class="italic text-sea">de filas</em></h2>
+            <div class="mm-rule mt-3 flex gap-2 items-start rounded-2xl border border-sea/15 border-l-4 border-l-coral bg-sand-card px-3 py-2.5 text-[12px] leading-[1.45]">
+              <span class="text-coral font-bold" aria-hidden="true">✓</span>
+              <span><strong class="text-sea-dark">Regla de dominio:</strong> <span x-text="miMapa.reglaDominio"></span></span>
+            </div>
+          </section>
+
+          <p class="mm-label">Tu posición y las cuatro filas</p>
+          <section class="mm-mapa" aria-label="Mapa de niveles A1 a B2">
+            <template x-for="n in miMapa.niveles" :key="n.code">
+              <article class="mm-nivel map-reveal" :data-estado="n.estado">
+                <div class="mm-head">
+                  <div class="mm-tile" x-text="n.code"></div>
+                  <div class="min-w-0 flex-1"><h3 x-text="n.nombre"></h3><p x-text="n.palabras"></p></div>
+                  <span class="mm-badge" :class="n.estado" x-text="n.estadoTexto"></span>
+                </div>
+                <template x-if="n.pin"><div class="mm-pin" x-text="'◆ ' + n.pin"></div></template>
+                <ul class="mm-piezas">
+                  <template x-for="(p, pi) in n.piezas" :key="pi">
+                    <li class="mm-pieza" :class="p.estado"><span class="mm-mark" aria-hidden="true">✓</span><span x-text="p.texto"></span></li>
+                  </template>
+                </ul>
+                <template x-if="n.salto">
+                  <div class="mm-salto">
+                    <span x-text="'⇢ ' + n.salto"></span>
+                    <div class="mm-pips"><template x-for="i in miMapa.posicion.piezasHastaB1" :key="i"><span class="mm-pip on"></span></template></div>
+                  </div>
+                </template>
+              </article>
+            </template>
+          </section>
+          <div class="mm-c1 mt-3 rounded-2xl border border-dashed border-sea/25 px-3 py-2.5 text-[11px] text-ink/65" x-text="miMapa.metaAnios"></div>
+
+          <p class="mm-label mt-5">Pieza del frente · puente A2 → B1</p>
+          <section class="mm-frente map-reveal rounded-3xl p-5">
+            <p class="mm-frente-kicker" x-text="'◆ ' + miMapa.piezaFrente.puente + ' · pieza del frente'"></p>
+            <div class="mm-frente-grid mt-3">
+              <div>
+                <h3 class="font-display text-[23px] leading-[1.12] text-white" x-text="miMapa.piezaFrente.texto"></h3>
+                <p class="mm-desc mt-2.5 text-[12px] leading-[1.5]">Tu puente: A1 cerrado → A2 sólido → B1. Esta es la prueba que abre el salto.</p>
+              </div>
+              <div class="mm-prueba rounded-2xl p-3.5">
+                <h4 class="text-[10px] font-extrabold uppercase tracking-[0.13em] mb-2">Su prueba de dominio</h4>
+                <ol class="text-[12px] leading-[1.5] pl-4">
+                  <template x-for="(paso, i) in miMapa.piezaFrente.prueba.split(',')" :key="i"><li x-text="paso.trim()"></li></template>
+                </ol>
+              </div>
+            </div>
+            <div class="mm-frente-foot mt-3.5 flex flex-wrap gap-2">
+              <span class="mm-pill gold" x-text="miMapa.posicion.piezasHastaB1 + ' piezas a B1'"></span>
+              <span class="mm-pill">Sin guion</span><span class="mm-pill">2 pruebas en días distintos</span><span class="mm-pill">Poder enseñarla</span>
+            </div>
+          </section>
+
+          <p class="mm-label mt-5">Enlaces a los 9 niveles existentes</p>
+          <section class="mm-enlaces rounded-3xl border border-sea/15 bg-sand-card p-4">
+            <h3 class="font-display text-[15px]">Abre el nivel que quieras</h3>
+            <p class="text-[11px] text-ink/60 mt-0.5 mb-3">Navegación real: entra a la historia, la caza y tu frase de cada verbo madre.</p>
+            <div class="mm-chips flex flex-wrap gap-1.5">
+              <template x-for="name in miMapa.enlacesVisuales" :key="name">
+                <button type="button" class="mm-link" @click="enterLevel(miMapaLevelId(name))" x-text="name + ' ↗'"></button>
+              </template>
+            </div>
+          </section>
+
+          <footer class="mt-6 pt-4 border-t border-sea/10 flex items-center justify-between text-[10.5px] text-ink/55">
+            <span>Mi mapa · datos en <strong class="text-sea">mi-mapa.json</strong> · sin backend</span>
+            <span class="font-extrabold tracking-[0.12em] text-gold">ED-Dev</span>
+          </footer>
+        </main>
+        <!-- VISTA 2: NIVEL GET JUGABLE (Story -> Hunt -> My sentence -> Star) -->
+        <main x-show="view === 'level'" x-cloak class="flex-1 flex flex-col px-4 pt-4 pb-10">
+          <!-- Stepper de 4 fases -->
+          <nav aria-label="Pasos del nivel" class="grid grid-cols-4 gap-1.5 bg-sand-card p-1.5 rounded-2xl border border-sea/12 mb-5">
+            <template x-for="(s, idx) in steps" :key="s.id">
+              <button
+                type="button"
+                @click="goToStep(s.id)"
+                :disabled="!canAccessStep(s.id)"
+                class="py-2 px-1 rounded-xl text-[11px] font-semibold flex flex-col items-center justify-center gap-1 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                :class="step === s.id
+                  ? 'bg-sea text-sand shadow-sm'
+                  : (isStepDone(s.id) ? 'bg-sea/10 text-sea' : 'text-ink/60 hover:bg-sand-deep/60')"
+              >
+                <span class="flex items-center gap-1">
+                  <span x-text="(idx + 1) + '.'"></span>
+                  <span x-text="s.label"></span>
+                </span>
+              </button>
+            </template>
+          </nav>
+
+          <p x-show="audioHint" x-transition class="mx-4 mt-3 text-xs text-sea bg-sea/10 border border-sea/20 rounded-full px-3 py-1.5 text-center" x-text="audioHint"></p>
+
+          <!-- PASO 1: STORY (YouTube Facade + contexto historia 1) -->
+          <section x-show="step === 'story'" class="step-panel space-y-5">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-[0.14em] text-sea">Paso 1 · Story</span>
+              <h2 class="font-display text-2xl font-semibold text-ink mt-1" x-text="story.title"></h2>
+              <p class="text-sm text-ink/70 mt-1" x-text="story.subtitle"></p>
+            </div>
+
+            <div class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+              <template x-for="(item, sIdx) in stories" :key="item.id">
+                <button
+                  type="button"
+                  @click="switchStory(sIdx)"
+                  class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer"
+                  :class="sIdx === storyIndex
+                    ? 'bg-sea text-sand border-sea'
+                    : 'bg-sand-card text-ink/60 border-sea/15 hover:border-sea/40'"
+                >
+                  <span x-text="(sIdx + 1) + ' · ' + item.title"></span>
+                  <span x-show="progress.storyProgress?.[item.id]?.starEarned" class="text-coral">★</span>
+                </button>
+              </template>
+            </div>
+
+            <!-- YouTube Facade (sin MP4 local) -->
+            <div class="rounded-3xl overflow-hidden border border-sea/15 bg-sand-card shadow-[0_12px_32px_-16px_rgba(14,124,134,0.22)]">
+              <div class="relative aspect-video bg-sea-dark overflow-hidden">
+                <!-- Estado Facade (antes de tocar Play) -->
+                <template x-if="!ytLoaded">
+                  <div class="absolute inset-0 flex flex-col justify-between p-4 text-sand bg-gradient-to-br from-sea via-sea-dark to-ink">
+                    <!-- Si hay ID real cargado, mostramos thumbnail oficial de YouTube en baja carga -->
+                    <template x-if="hasRealYoutubeId()">
+                      <img
+                        :src="'https://i.ytimg.com/vi/' + youtubeId + '/hqdefault.jpg'"
+                        :alt="'Miniatura de ' + story.title"
+                        loading="lazy"
+                        class="absolute inset-0 w-full h-full object-cover opacity-55 mix-blend-luminosity"
+                      />
+                    </template>
+                    <!-- Decoración costeña para placeholder -->
+                    <div class="relative z-10 flex items-center justify-between">
+                      <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] bg-sand/15 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                        <i data-lucide="headphones" class="w-3 h-3 text-coral"></i>
+                        <span>Slow Native Audio</span>
+                      </span>
+                      <span class="text-[11px] font-medium bg-ink/40 px-2.5 py-1 rounded-full" x-text="story.duration"></span>
+                    </div>
+
+                    <div class="relative z-10 flex flex-col items-center justify-center my-auto">
+                      <button
+                        type="button"
+                        @click="activateYoutube()"
+                        class="w-16 h-16 rounded-full bg-coral text-sand flex items-center justify-center shadow-[0_10px_28px_rgba(255,122,89,0.45)] hover:scale-105 active:scale-95 transition cursor-pointer"
+                        :aria-label="'Reproducir ' + story.title + ' en YouTube'"
+                      >
+                        <i data-lucide="play" class="w-7 h-7 fill-current ml-1"></i>
+                      </button>
+                      <span class="mt-2.5 text-xs font-medium text-sand/90" x-text="hasRealYoutubeId() ? 'Toca para cargar video YouTube' : 'YouTube Facade · Listo para ID'"></span>
+                    </div>
+
+                    <div class="relative z-10 flex items-center justify-between text-[11px] text-sand/80">
+                      <span x-text="story.title + ' · Nivel ' + activeLevel.num"></span>
+                      <span x-text="hasRealYoutubeId() ? ('ID: ' + youtubeId) : 'Placeholder v1'"></span>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- Estado Iframe activo (solo tras clic del usuario) -->
+                <template x-if="ytLoaded && hasRealYoutubeId()">
+                  <iframe
+                    class="absolute inset-0 w-full h-full"
+                    :src="'https://www.youtube-nocookie.com/embed/' + youtubeId + '?autoplay=1&rel=0'"
+                    :title="story.title + ' · Nivel ' + activeLevel.num"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </template>
+
+                <!-- Estado Placeholder tras clic cuando aún no se pasa el ID -->
+                <template x-if="ytLoaded && !hasRealYoutubeId()">
+                  <div class="absolute inset-0 p-4 flex flex-col items-center justify-center text-center bg-sea-dark text-sand gap-2.5">
+                    <p class="text-xs font-semibold uppercase tracking-[0.12em] text-coral">Facade YouTube activo</p>
+                    <p class="text-xs text-sand/85 max-w-[280px] leading-relaxed">
+                      Aún no se asignó el ID de YouTube. Pega un ID de 11 caracteres para probarlo aquí o continúa leyendo la historia abajo.
+                    </p>
+                    <form @submit.prevent="applyCustomYoutubeId()" class="flex items-center gap-1.5 w-full max-w-[270px]">
+                      <input
+                        type="text"
+                        x-model.trim="customYtInput"
+                        aria-label="ID de video YouTube"
+                        placeholder="Ej: dQw4w9WgXcQ"
+                        class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-sand text-ink text-xs focus:outline-none focus:ring-2 focus:ring-coral"
+                      />
+                      <button
+                        type="submit"
+                        class="px-3 py-1.5 rounded-xl bg-coral text-sand text-xs font-semibold shrink-0 cursor-pointer"
+                      >
+                        Cargar
+                      </button>
+                    </form>
+                  </div>
+                </template>
+              </div>
+
+              <!-- Resumen rápido debajo del player -->
+              <div class="p-4 flex items-center justify-between gap-3 bg-sand-card">
+                <div class="text-xs text-ink/75 leading-relaxed">
+                  <strong class="text-ink">Tip de escucha:</strong> No traduzcas palabra por palabra. Escucha cómo suena <span class="text-sea font-semibold" x-text="activeLevel.verb">GET</span> unido a otra palabra.
+                </div>
+              </div>
+            </div>
+
+            <!-- Vista previa de lectura lenta de Historia 1 -->
+            <div class="rounded-3xl bg-sand-card border border-sea/12 p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-[0.12em] text-sea" x-text="'Guion lento · Historia ' + (storyIndex + 1)"></span>
+                <button
+                  type="button"
+                  @click="showSpanishGloss = !showSpanishGloss; playTapSound()"
+                  class="text-xs font-semibold text-sea hover:underline cursor-pointer"
+                  x-text="showSpanishGloss ? 'Ocultar español' : 'Ver guía en español'"
+                ></button>
+              </div>
+              <div class="space-y-3 text-[15px] leading-[1.65] text-ink">
+                <template x-for="line in story.lines" :key="line.id">
+                  <div class="pb-2.5 border-b border-sea/8 last:border-b-0 last:pb-0 flex items-start gap-2">
+                    <button type="button" @click="playLine(line)" aria-label="Escuchar línea" class="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-sea/10 text-sea flex items-center justify-center hover:bg-sea/20 transition cursor-pointer">
+                      <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <div class="min-w-0">
+                      <template x-if="line.pattern === 'question'">
+                        <p><span class="text-coral font-bold" x-text="line.question"></span><br /><span class="text-sea font-bold" x-text="line.answer"></span></p>
+                      </template>
+                      <template x-if="line.pattern !== 'question'">
+                        <p x-text="line.plain"></p>
+                      </template>
+                      <p x-show="showSpanishGloss" x-transition class="text-xs text-ink/60 mt-1 italic" x-text="line.es"></p>
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              @click="goToStep('hunt')"
+              class="w-full py-3.5 px-5 rounded-2xl bg-coral text-sand font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:brightness-95 active:scale-[0.98] transition cursor-pointer"
+            >
+              <span>Ir a cazar chunks</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </section>
+
+          <!-- PASO 2: HUNT (Caza de chunks en la historia) -->
+          <section x-show="step === 'hunt'" class="step-panel space-y-4">
+            <div class="flex items-end justify-between gap-3">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-[0.14em] text-sea">Paso 2 · Hunt</span>
+                <h2 class="font-display text-2xl font-semibold text-ink mt-1" x-text="'Caza los chunks de ' + activeLevel.verb">Caza los chunks de GET</h2>
+              </div>
+              <div class="px-3 py-1.5 rounded-2xl bg-sea text-sand text-xs font-bold shrink-0">
+                <span x-text="progress.huntedIds.length"></span> / <span x-text="story.chunks.length"></span>
+              </div>
+            </div>
+
+            <!-- Barra de progreso de caza -->
+            <div class="w-full h-2 rounded-full bg-sand-deep overflow-hidden">
+              <div
+                class="h-full bg-coral rounded-full transition-all duration-300"
+                :style="'width:' + Math.round((progress.huntedIds.length / story.chunks.length) * 100) + '%'"
+              ></div>
+            </div>
+
+            <p class="text-xs text-ink/70 leading-relaxed">
+              Toca dentro de la historia cada expresión natural con <strong class="text-sea" x-text="activeLevel.verb.toLowerCase()">get</strong> (<em x-text="activeLevel.chunks.slice(0, 3).map((c) => c.phrase).join(', ')">get up, get going, get home…</em>).
+            </p>
+
+            <!-- Texto interactivo de la historia -->
+            <div class="rounded-3xl bg-sand-card border border-sea/14 p-5 space-y-3.5 shadow-[0_10px_28px_-18px_rgba(14,124,134,0.2)]">
+              <template x-for="line in story.lines" :key="line.id">
+                <p class="text-[16px] leading-[1.85] text-ink">
+                  <template x-for="(seg, sIdx) in line.segments" :key="line.id + '-' + sIdx">
+                    <span>
+                      <template x-if="seg.type === 'text'">
+                        <span x-text="seg.text"></span>
+                      </template>
+                      <template x-if="seg.type === 'chunk'">
+                        <span class="inline-flex items-center align-baseline">
+                          <button
+                            type="button"
+                            @click="playChunk(seg.chunkId)"
+                            aria-label="Escuchar chunk"
+                            class="w-6 h-6 mr-1 rounded-full bg-coral/15 text-coral flex items-center justify-center hover:bg-coral/25 transition cursor-pointer align-middle"
+                          >
+                            <i data-lucide="volume-2" class="w-3 h-3"></i>
+                          </button>
+                          <button
+                            type="button"
+                            @click="huntChunk(seg.chunkId, $el)"
+                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-xl font-semibold transition-all cursor-pointer align-baseline"
+                            :class="isHunted(seg.chunkId)
+                              ? 'bg-sea text-sand shadow-xs'
+                              : 'bg-sand-deep/75 text-ink border-b-2 border-coral/60 hover:bg-coral/15 active:scale-95'"
+                          >
+                            <span x-text="seg.text"></span>
+                            <span x-show="isHunted(seg.chunkId)"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+                          </button>
+                        </span>
+                      </template>
+                      <template x-if="seg.type === 'decoy'">
+                        <button
+                          type="button"
+                          @click="tapDecoy($el)"
+                          class="inline-flex items-center px-2 py-0.5 rounded-xl font-medium bg-sand-deep/75 text-ink border-b-2 border-coral/60 hover:bg-coral/15 active:scale-95 transition cursor-pointer align-baseline"
+                          x-text="seg.text"
+                        ></button>
+                      </template>
+                    </span>
+                  </template>
+                </p>
+              </template>
+            </div>
+
+            <!-- Feedback inmediato del último chunk cazado -->
+            <div
+              x-show="lastHuntedChunk"
+              x-transition
+              class="rounded-2xl bg-sea/10 border border-sea/25 p-3.5 flex items-start gap-3"
+            >
+              <div class="w-8 h-8 rounded-xl bg-coral text-sand flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button type="button" @click="playChunk(lastHuntedChunk.id)" aria-label="Escuchar chunk" class="w-6 h-6 rounded-full bg-coral/15 text-coral flex items-center justify-center hover:bg-coral/25 transition cursor-pointer"><i data-lucide="volume-2" class="w-3 h-3"></i></button>
+                  <span class="font-display font-bold text-base text-sea" x-text="lastHuntedChunk?.phrase"></span>
+                  <span class="text-xs font-medium text-ink/70" x-text="'— ' + (lastHuntedChunk?.meaning || '')"></span>
+                </div>
+                <p class="text-xs text-ink/75 mt-0.5" x-text="lastHuntedChunk?.note"></p>
+              </div>
+            </div>
+
+            <!-- Feedback suave para decoy -->
+            <p
+              x-show="decoyHint"
+              x-transition.opacity
+              class="text-xs text-coral font-medium text-center"
+              x-text="decoyHint"
+            ></p>
+
+            <!-- Bandeja de chunks cazados -->
+            <div class="rounded-2xl bg-sand-card border border-sea/10 p-3.5">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink/55 mb-2">
+                Chunks cazados
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                <template x-for="chunk in story.chunks" :key="chunk.id">
+                  <span
+                    class="text-xs px-2.5 py-1 rounded-full border transition-all"
+                    :class="isHunted(chunk.id)
+                      ? 'bg-sea/12 border-sea/30 text-sea font-semibold'
+                      : 'bg-sand border-sea/10 text-ink/35'"
+                    x-text="isHunted(chunk.id) ? chunk.phrase : '···'"
+                  ></span>
+                </template>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              @click="goToStep('sentence')"
+              :disabled="!allChunksHunted()"
+              class="w-full py-3.5 px-5 rounded-2xl font-semibold text-sm flex items-center justify-center gap-2 transition cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              :class="allChunksHunted() ? 'bg-coral text-sand shadow-sm hover:brightness-95 active:scale-[0.98]' : 'bg-sand-deep text-ink/55'"
+            >
+              <span x-text="allChunksHunted() ? 'Escribir mi frase (My sentence)' : 'Caza todos los chunks para continuar'"></span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </section>
+
+          <!-- PASO 3: MY SENTENCE -->
+          <section x-show="step === 'sentence'" class="step-panel space-y-5">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-[0.14em] text-sea">Paso 3 · My sentence</span>
+              <h2 class="font-display text-2xl font-semibold text-ink mt-1">Hazlo tuyo</h2>
+              <p class="text-sm text-ink/75 mt-1">
+                Elige uno de los chunks que cazaste y escribe una frase real sobre tu día.
+              </p>
+            </div>
+
+            <!-- Selector de chunk cazado -->
+            <div class="space-y-2">
+              <label class="text-xs font-semibold uppercase tracking-[0.12em] text-ink/60 block">
+                1. Elige un chunk cazado
+              </label>
+              <div class="flex flex-wrap gap-2">
+                <template x-for="chunk in story.chunks" :key="chunk.id">
+                  <button
+                    type="button"
+                    @click="selectSentenceChunk(chunk.id)"
+                    class="px-3 py-1.5 rounded-full text-xs font-semibold border transition active:scale-95 cursor-pointer"
+                    :class="selectedChunkId === chunk.id
+                      ? 'bg-sea text-sand border-sea shadow-xs'
+                      : 'bg-sand-card text-ink border-sea/15 hover:border-sea/40'"
+                    x-text="chunk.phrase"
+                  ></button>
+                </template>
+              </div>
+            </div>
+
+            <!-- Ejemplo guía del chunk seleccionado -->
+            <div class="rounded-2xl bg-sea/8 border border-sea/18 p-4" x-show="selectedChunk()">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display font-bold text-lg text-sea" x-text="selectedChunk()?.phrase"></span>
+                <span class="text-xs font-medium text-ink/65" x-text="selectedChunk()?.meaning"></span>
+              </div>
+              <p class="text-xs text-ink/75 mt-1.5">
+                Ejemplo natural: <em class="text-ink font-medium" x-text="selectedChunk()?.example"></em>
+              </p>
+            </div>
+
+            <!-- Editor de frase propia -->
+            <form @submit.prevent="submitSentence()" class="space-y-3">
+              <label for="my-sentence-input" class="text-xs font-semibold uppercase tracking-[0.12em] text-ink/60 block">
+                2. Escribe tu frase en inglés
+              </label>
+              <textarea
+                id="my-sentence-input"
+                rows="3"
+                x-model="sentenceDraft"
+                :placeholder="'Ej: ' + (selectedChunk()?.example || 'I usually get home at seven.')"
+                class="w-full rounded-2xl bg-sand-card border-2 border-sea/20 p-4 text-[15px] text-ink placeholder:text-ink/35 focus:outline-none focus:border-sea transition resize-none"
+              ></textarea>
+
+              <!-- Estado de validación amigable -->
+              <div class="flex items-center justify-between text-xs min-h-[20px]">
+                <span
+                  x-show="sentenceError"
+                  class="text-coral font-medium"
+                  x-text="sentenceError"
+                ></span>
+                <span
+                  x-show="!sentenceError && sentenceContainsChunk()"
+                  class="text-sea font-semibold flex items-center gap-1"
+                >
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  <span>¡Perfecto! Incluye «<span x-text="selectedChunk()?.phrase"></span>»</span>
+                </span>
+                <span
+                  x-show="!sentenceError && !sentenceContainsChunk()"
+                  class="text-ink/50"
+                >
+                  Incluye «<strong x-text="selectedChunk()?.phrase"></strong>» en tu frase
+                </span>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-3.5 px-5 rounded-2xl bg-coral text-sand font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:brightness-95 active:scale-[0.98] transition cursor-pointer"
+              >
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Guardar frase y reclamar estrella</span>
+              </button>
+            </form>
+
+            <!-- Mis frases guardadas (hasta 5 por historia) -->
+            <div class="rounded-3xl bg-sand-card border border-sea/12 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-[0.12em] text-sea">Mis frases</span>
+                <span class="text-xs font-semibold text-ink/60" x-text="(progress.sentences || []).length + ' / 5'"></span>
+              </div>
+              <template x-for="sentence in progress.sentences" :key="sentence.id">
+                <div class="rounded-2xl bg-white border border-sea/12 p-3.5">
+                  <p class="font-display font-semibold text-[15px] text-ink leading-snug" x-text="'“' + sentence.text + '”'"></p>
+                  <p class="text-[11px] text-ink/55 mt-1" x-text="getChunkPhraseById(sentence.chunkId) + ' · ' + sentence.date"></p>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+                    <button
+                      type="button"
+                      @click="speakSentence(sentence)"
+                      class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-sea text-sand hover:bg-sea-dark transition cursor-pointer"
+                    >▶ voz</button>
+                    <button
+                      type="button"
+                      @click="playMyVoice(sentence)"
+                      class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-sea/10 text-sea hover:bg-sea/20 transition cursor-pointer"
+                    >▶ mi voz</button>
+                    <button
+                      type="button"
+                      @click="toggleRecording(sentence)"
+                      class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition cursor-pointer"
+                      :class="recordingActive && recordingId === sentence.id
+                        ? 'bg-coral text-sand border-coral'
+                        : 'border-coral/45 text-coral hover:bg-coral/10'"
+                    >
+                      <i data-lucide="mic" class="w-3 h-3 inline-block align-middle mr-1"></i>
+                      <span x-text="recordingActive && recordingId === sentence.id ? 'Detener' : 'Grabar mi voz'"></span>
+                    </button>
+                    <button
+                      type="button"
+                      @click="compareSentence(sentence)"
+                      class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-sea/20 text-sea hover:bg-sea/8 transition cursor-pointer"
+                    >⇄ Comparar</button>
+                    <button
+                      type="button"
+                      @click="removeSentence(sentence.id)"
+                      aria-label="Borrar frase"
+                      class="w-7 h-7 rounded-lg flex items-center justify-center text-ink/45 hover:text-coral hover:bg-coral/10 transition cursor-pointer"
+                    >
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
+                </div>
+              </template>
+              <button
+                type="button"
+                @click="exportMySentences()"
+                class="w-full py-2.5 px-4 rounded-xl border border-dashed border-sea/35 bg-sand text-sea text-xs font-semibold hover:bg-sea/8 transition cursor-pointer"
+              >Exportar mis frases a lote SpeechMA →</button>
+            </div>          </section>
+
+          <!-- PASO 4: STAR (Estrella al completar + progreso guardado local) -->
+          <section x-show="step === 'star'" class="step-panel flex-1 flex flex-col items-center text-center pt-4 space-y-5">
+            <!-- Medallón de estrella -->
+            <div class="star-burst relative w-28 h-28 rounded-full bg-coral/15 border-2 border-coral/40 flex items-center justify-center shadow-[0_18px_45px_-12px_rgba(255,122,89,0.45)]">
+              <div class="w-20 h-20 rounded-full bg-coral text-sand flex items-center justify-center shadow-inner">
+                <i data-lucide="star" class="w-10 h-10 fill-sand text-sand"></i>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 max-w-[320px]">
+              <span class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.16em] text-sea bg-sea/10 px-3 py-1 rounded-full" x-text="'Nivel ' + activeLevel.verb + ' completado'">
+                Nivel GET completado
+              </span>
+              <h2 class="font-display text-3xl font-bold text-ink pt-1">¡Estrella ganada!</h2>
+              <p class="text-sm text-ink/75 leading-relaxed">
+                Completaste <span class="font-semibold text-ink" x-text="story.title"></span> de la familia <strong>GET</strong>. Tu progreso quedó guardado en este dispositivo.
+              </p>
+            </div>
+
+            <!-- Tarjeta resumen de logro -->
+            <div class="w-full rounded-3xl bg-sand-card border border-sea/14 p-5 text-left space-y-4 shadow-[0_12px_30px_-18px_rgba(14,124,134,0.2)]">
+              <div class="flex items-center justify-between pb-3 border-b border-sea/10">
+                <span class="text-xs font-semibold uppercase tracking-[0.12em] text-ink/55">Chunks cazados</span>
+                <span class="text-sm font-bold text-sea" x-text="progress.huntedIds.length + ' / ' + story.chunks.length + ' ✓'"></span>
+              </div>
+
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.12em] text-ink/55 mb-1.5">Tu frase guardada</p>
+                <blockquote class="font-display text-lg text-ink leading-snug bg-sand p-3.5 rounded-2xl border border-sea/10">
+                  “<span x-text="progress.mySentence"></span>”
+                </blockquote>
+                <p class="text-[11px] text-sea font-semibold mt-1.5">
+                  Chunk usado: <span x-text="getChunkPhraseById(progress.mySentenceChunkId)"></span>
+                </p>
+              </div>
+            </div>
+
+            <div class="w-full space-y-2.5 pt-1">
+              <button
+                type="button"
+                @click="goToMap()"
+                class="w-full py-3.5 px-5 rounded-2xl bg-sea text-sand font-semibold text-sm flex items-center justify-center gap-2 shadow-sm hover:bg-sea-dark active:scale-[0.98] transition cursor-pointer"
+              >
+                <i data-lucide="compass" class="w-4 h-4"></i>
+                <span>Volver al mapa con mi estrella</span>
+              </button>
+              <button
+                type="button"
+                @click="goToStep('sentence')"
+                class="w-full py-2.5 px-4 rounded-2xl text-xs font-semibold text-sea hover:bg-sea/8 transition cursor-pointer"
+              >
+                Editar mi frase
+              </button>
+              <a
+                href="https://eddev.vercel.app"
+                target="_blank"
+                rel="noopener"
+                class="w-full py-2.5 px-4 rounded-2xl text-xs font-semibold text-sea hover:bg-sea/8 transition text-center block"
+              >
+                Míralo en eddev.vercel.app
+              </a>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

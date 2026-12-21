@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Mockup · Mi mapa A1→B2 · Verbos Madre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --sand:#FFF8EC; --card:#FFFDF8; --sand-deep:#F3E7D2;
+    --sea:#0E7C86; --sea-dark:#095860; --coral:#FF7A59; --ink:#163034;
+    --gold:#B26B00; --night:#0C2027;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh; background:var(--sand); color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,sans-serif;
+    background-image:
+      radial-gradient(circle at 10% 4%, rgba(14,124,134,.07) 0%, transparent 34%),
+      radial-gradient(circle at 92% 92%, rgba(255,122,89,.08) 0%, transparent 36%);
+  }
+  h1,h2,h3,.tile{font-family:Fraunces,Georgia,serif;margin:0}
+  .mock-banner{
+    background:var(--night); color:#F6EBD4; font-size:11px; letter-spacing:.08em;
+    text-align:center; padding:7px 12px; font-weight:600;
+  }
+  .mock-banner b{color:#FFD9A0}
+  .appbar{
+    position:sticky; top:0; z-index:5; display:flex; align-items:center; justify-content:space-between;
+    gap:10px; padding:11px 16px; background:rgba(255,248,236,.93);
+    backdrop-filter:blur(12px); border-bottom:1px solid rgba(14,124,134,.14);
+  }
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .compass{width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:var(--sea);color:var(--sand);display:grid;place-items:center;font-size:18px}
+  .brand p{margin:0;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--sea)}
+  .brand h1{font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .appbar-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .chip-stat{font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;background:rgba(14,124,134,.1);color:var(--sea-dark);border:1px solid rgba(14,124,134,.18)}
+  .sign{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;border:1.5px solid var(--gold);border-radius:8px;padding:5px 8px}
+  .wrap{max-width:1240px;margin:0 auto;padding:22px 16px 56px}
+  .intro{margin-bottom:18px}
+  .kicker{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--sea);margin:0 0 8px}
+  .intro h2{font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:-.02em}
+  .intro h2 em{font-style:italic;color:var(--sea)}
+  .rule{margin-top:12px;display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid rgba(14,124,134,.18);border-left:4px solid var(--coral);border-radius:14px;padding:11px 13px;font-size:12.5px;line-height:1.45}
+  .rule b{color:var(--sea-dark)}
+  .rule .ico{font-size:16px;line-height:1}
+  .section-label{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sea);margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+  .section-label:after{content:"";height:1px;flex:1;background:rgba(14,124,134,.18)}
+  .mapa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+  @media(max-width:960px){.mapa{grid-template-columns:1fr;gap:14px}}
+  .nivel{
+    position:relative; background:var(--card); border:1px solid rgba(14,124,134,.18);
+    border-radius:22px; padding:15px 14px 16px;
+    box-shadow:0 14px 34px -26px rgba(14,124,134,.55);
+  }
+  .nivel[data-estado="actual"]{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(178,107,0,.09),0 16px 38px -24px rgba(178,107,0,.6)}
+  .nivel[data-estado="cerrado"]{background:linear-gradient(160deg,#fffdf8, #f3e7d2)}
+  .nivel-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .tile{
+    width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:var(--sea);color:var(--sand);
+    display:grid;place-items:center;font-size:21px;font-weight:700;border:2px solid rgba(9,88,96,.25)
+  }
+  .nivel[data-estado="actual"] .tile{background:var(--gold);color:#fff;border-color:#fff;box-shadow:0 0 0 2px var(--gold)}
+  .nivel[data-estado="pendiente"] .tile{background:var(--sand-deep);color:var(--sea-dark)}
+  .nivel-head h3{font-size:16px;line-height:1.1}
+  .nivel-head p{margin:3px 0 0;font-size:11px;color:#5b7074;font-weight:600}
+  .badge{display:inline-block;margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:5px 7px;border-radius:8px;max-width:118px;line-height:1.25}
+  .badge.cerrado{background:rgba(14,124,134,.14);color:var(--sea-dark)}
+  .badge.actual{background:rgba(178,107,0,.14);color:var(--gold)}
+  .badge.pendiente{background:rgba(22,48,52,.07);color:#5b7074}
+  .pin{
+    display:flex;align-items:center;gap:6px;margin:-2px 0 10px;padding:6px 9px;border-radius:10px;
+    background:rgba(178,107,0,.1);color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase
+  }
+  .piezas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+  .pieza{display:flex;gap:8px;align-items:flex-start;font-size:12px;line-height:1.35;color:#3c5458}
+  .mark{
+    width:17px;height:17px;flex:0 0 17px;border-radius:6px;margin-top:1px;display:grid;place-items:center;
+    font-size:10px;font-weight:800;border:1.5px solid rgba(14,124,134,.35);color:transparent;background:#fff
+  }
+  .pieza.dominada .mark{background:var(--sea);color:#fff;border-color:var(--sea)}
+  .pieza.dominada{color:var(--sea-dark);font-weight:600}
+  .pieza.proceso .mark{border-color:var(--gold);background:rgba(178,107,0,.08)}
+  .pieza.pendiente .mark{border-color:rgba(22,48,52,.2)}
+  .salto{
+    margin-top:12px;padding-top:11px;border-top:1px dashed rgba(178,107,0,.45);
+    font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)
+  }
+  .pips{display:flex;gap:4px;margin-top:7px}
+  .pip{width:14px;height:6px;border-radius:3px;background:var(--sand-deep);border:1px solid rgba(178,107,0,.25)}
+  .pip.on{background:var(--gold)}
+  .c1{
+    margin-top:12px;border:1px dashed rgba(14,124,134,.3);border-radius:14px;padding:10px 13px;
+    font-size:11.5px;color:#5b7074;background:rgba(255,253,248,.6)
+  }
+  .c1 b{color:var(--sea-dark)}
+  .frente{
+    margin-top:18px;border-radius:26px;padding:20px;color:#F6EBD4;
+    background:linear-gradient(135deg,var(--night),#163034 62%,#095860);
+    border:2px solid var(--gold);box-shadow:0 20px 46px -28px rgba(12,32,39,.85);
+  }
+  .frente-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#FFD9A0;margin:0 0 12px;display:flex;gap:8px;align-items:center}
+  .frente-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
+  @media(max-width:760px){.frente-grid{grid-template-columns:1fr;gap:14px}}
+  .frente h3{font-size:clamp(21px,3.2vw,30px);line-height:1.12;color:#fff}
+  .frente h3 span{color:#FFD9A0;font-style:italic}
+  .frente p.desc{font-size:12.5px;line-height:1.5;color:rgba(246,235,212,.8);margin:10px 0 0}
+  .prueba{background:rgba(255,248,236,.08);border:1px solid rgba(255,217,160,.35);border-radius:18px;padding:14px}
+  .prueba h4{margin:0 0 9px;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#FFD9A0}
+  .prueba ol{margin:0;padding-left:18px;font-size:12px;line-height:1.5}
+  .prueba li+li{margin-top:5px}
+  .frente-foot{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(255,217,160,.14);color:#FFD9A0;border:1px solid rgba(255,217,160,.35)}
+  .pill.gold{background:var(--gold);color:#fff;border-color:var(--gold)}
+  .enlaces{background:var(--card);border:1px solid rgba(14,124,134,.18);border-radius:20px;padding:15px}
+  .enlaces h3{font-size:15px;margin-bottom:4px}
+  .enlaces p.note{font-size:11px;color:#5b7074;margin:0 0 12px;line-height:1.4}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .link{
+    font-size:11px;font-weight:700;text-decoration:none;padding:7px 11px;border-radius:999px;
+    border:1px solid rgba(14,124,134,.28);color:var(--sea-dark);background:#fff
+  }
+  .link em{font-style:normal;color:var(--coral);margin-left:3px}
+  @media(max-width:640px){.chip-stat{display:none}}
+  footer{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:10.5px;color:#5b7074}
+  footer b{color:var(--gold);letter-spacing:.12em}
+</style>
+</head>
+<body>
+<div class="mock-banner">MOCKUP · panel de ejemplo, no conectado &nbsp;·&nbsp; <b>datos de ejemplo dentro del mockup</b> &nbsp;·&nbsp; sin tocar la app real</div>
+<header class="appbar">
+  <div class="brand">
+    <div class="compass" aria-hidden="true">✦</div>
+    <div><p>Verbos Madre</p><h1>Luz Costeña · Mi mapa</h1></div>
+  </div>
+  <div class="appbar-right">
+    <span class="chip-stat">9 niveles · 44 historias · 528 chunks</span>
+    <span class="sign">ED-Dev</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="kicker">Tu ruta · inglés A1 → B2</p>
+    <h2>Mi mapa <em>de filas</em></h2>
+    <div class="rule"><span class="ico" aria-hidden="true">✓</span><div><b>Regla de dominio:</b> pieza dominada = hacerla sin ayuda, sin guion y poder enseñarla; se marca tras 2 pruebas en días distintos.</div></div>
+  </section>
+
+  <div class="section-label">Tu posición y las cuatro filas</div>
+  <section class="mapa" id="mapa" aria-label="Mapa de niveles A1 a B2"></section>
+  <div class="c1" id="c1"></div>
+
+  <div class="section-label">Pieza del frente · puente A2 → B1</div>
+  <section class="frente" id="frente"></section>
+
+  <div class="section-label">Enlaces visuales a los niveles existentes</div>
+  <section class="enlaces">
+    <h3>Intención visual · se conectan después de tu aprobación</h3>
+    <p class="note">No hay navegación real en este mockup: la app y sus 9 niveles siguen intactos.</p>
+    <div class="chips" id="enlaces"></div>
+  </section>
+
+  <footer><span>Mockup visual · esperando aprobación de Erickson · nada publicado</span><span><b>ED-Dev</b> · rápido, limpio, vivo</span></footer>
+</main>
+
+<script id="mock-data" type="application/json">
+{
+  "reglaDominio": "Pieza dominada = hacerla sin ayuda, sin guion y poder enseñarla; se marca tras 2 pruebas en días distintos.",
+  "posicion": { "nivel": "A2", "estado": "sólido", "empuja": "B1", "piezasHastaB1": 7 },
+  "piezaFrente": {
+    "texto": "Presentarme y mi trabajo en 1 minuto sin guion",
+    "puente": "A2 → B1",
+    "prueba": "grabarla sin guion, repetirla otro día sin ayuda y poder explicarla/enseñarla"
+  },
+  "niveles": [
+    {
+      "code": "A1", "nombre": "Sobrevivir", "palabras": "~500 palabras", "estado": "cerrado", "estadoTexto": "CERRADO",
+      "piezas": [
+        { "texto": "Presentarse: name, from, job, age", "estado": "dominada" },
+        { "texto": "Be / have / want / need / like + noun", "estado": "dominada" },
+        { "texto": "Números, días, horas, precios", "estado": "dominada" },
+        { "texto": "Pedir comida y cosas: Can I have...? How much is...?", "estado": "dominada" },
+        { "texto": "Familia y casa: this is my...", "estado": "dominada" },
+        { "texto": "Rutina presente simple: I get up, I work, I train", "estado": "dominada" }
+      ]
+    },
+    {
+      "code": "A2", "nombre": "Vida diaria", "palabras": "~1.000–1.500 palabras", "estado": "actual", "estadoTexto": "SÓLIDO · EN PROCESO",
+      "pin": "Tú estás aquí · A2 sólido empujando a B1",
+      "piezas": [
+        { "texto": "Pasado simple: went, saw, did, was + yesterday/last week", "estado": "proceso" },
+        { "texto": "Planes: I'm going to / I want to", "estado": "proceso" },
+        { "texto": "Comparar: bigger, better, more than", "estado": "proceso" },
+        { "texto": "Contar tu semana y tu trabajo sin guion", "estado": "proceso" },
+        { "texto": "Chunks GET (45) usados en frase propia", "estado": "proceso" },
+        { "texto": "Preguntas: Where/When/Why/How long...?", "estado": "proceso" }
+      ]
+    },
+    {
+      "code": "B1", "nombre": "Defenderte solo", "palabras": "~2.500 palabras", "estado": "pendiente", "estadoTexto": "PENDIENTE · META CORTA",
+      "salto": "Salto desde A2 · 7 piezas",
+      "piezas": [
+        { "texto": "Contar una historia completa: primero, después, al final (first, then, finally)", "estado": "pendiente" },
+        { "texto": "Opiniones con razones: I think... because... / so / but", "estado": "pendiente" },
+        { "texto": "Condicional simple: If I have money, I will...", "estado": "pendiente" },
+        { "texto": "Verbos madre completos: TAKE, MAKE, PUT, GO, COME en chunks", "estado": "pendiente" },
+        { "texto": "Entender video/conversación normal sin subtítulos (idea general)", "estado": "pendiente" },
+        { "texto": "Conversar 10 min sin guion de tema no preparado", "estado": "pendiente" },
+        { "texto": "Resolver: cita, reclamo, entrevista simple, atender cliente", "estado": "pendiente" }
+      ]
+    },
+    {
+      "code": "B2", "nombre": "Trabajar en inglés", "palabras": "~4.000 palabras", "estado": "pendiente", "estadoTexto": "PENDIENTE",
+      "piezas": [
+        { "texto": "Argumentar a favor/en contra con fluidez", "estado": "pendiente" },
+        { "texto": "Reunión de trabajo entera en inglés", "estado": "pendiente" },
+        { "texto": "Escribir correos y textos claros", "estado": "pendiente" },
+        { "texto": "Entender películas y reuniones sin esfuerzo grande", "estado": "pendiente" }
+      ]
+    }
+  ],
+  "metaAnios": "C1 · Precisión (~8.000 palabras) — solo mención como meta de años, sin piezas en este mockup.",
+  "enlacesVisuales": ["GET", "TAKE", "MAKE", "GO", "DO", "PUT", "HAVE", "COME", "CONTRACTIONS"]
+}
+</script>
+<script>
+(function(){
+  var data = JSON.parse(document.getElementById('mock-data').textContent);
+  var mapa = document.getElementById('mapa');
+  data.niveles.forEach(function(n){
+    var card = document.createElement('article');
+    card.className = 'nivel';
+    card.setAttribute('data-estado', n.estado);
+    card.setAttribute('data-nivel', n.code);
+    var lis = n.piezas.map(function(p){
+      return '<li class="pieza ' + p.estado + '" data-estado="' + p.estado + '"><span class="mark" aria-hidden="true">✓</span><span>' + p.texto + '</span></li>';
+    }).join('');
+    var pin = n.pin ? '<div class="pin">◆ ' + n.pin + '</div>' : '';
+    var salto = n.salto
+      ? '<div class="salto">⇢ ' + n.salto + '<div class="pips">' + new Array(data.posicion.piezasHastaB1 + 1).join('<span class="pip on"></span>') + '</div></div>'
+      : '';
+    card.innerHTML =
+      '<div class="nivel-head"><div class="tile">' + n.code + '</div><div><h3>' + n.nombre + '</h3><p>' + n.palabras + '</p></div>' +
+      '<span class="badge ' + n.estado + '">' + n.estadoTexto + '</span></div>' + pin +
+      '<ul class="piezas">' + lis + '</ul>' + salto;
+    mapa.appendChild(card);
+  });
+  document.getElementById('c1').innerHTML = '<b>' + data.metaAnios + '</b>';
+  var f = data.piezaFrente;
+  document.getElementById('frente').innerHTML =
+    '<p class="frente-kicker">◆ ' + f.puente + ' · pieza del frente</p>' +
+    '<div class="frente-grid"><div><h3><span>' + f.texto + '</span></h3>' +
+    '<p class="desc">Tu puente: A1 cerrado → A2 sólido → B1. Esta es la prueba que abre el salto.</p></div>' +
+    '<div class="prueba"><h4>Su prueba de dominio</h4><ol>' +
+    f.prueba.split(',').map(function(s){ return '<li>' + s.trim() + '</li>'; }).join('') +
+    '</ol></div></div>' +
+    '<div class="frente-foot"><span class="pill gold">' + data.posicion.piezasHastaB1 + ' piezas a B1</span>' +
+    '<span class="pill">Sin guion</span><span class="pill">2 pruebas en días distintos</span><span class="pill">Poder enseñarla</span></div>';
+  document.getElementById('enlaces').innerHTML = data.enlacesVisuales.map(function(v){
+    return '<a class="link" href="#enlaces" title="Enlace visual: se conecta tras la aprobación" data-intent="' + v.toLowerCase() + '">' + v + '<em>↗</em></a>';
+  }).join('');
+  window.__mockReady = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1316 @@
+{
+  "intro": 3.0,
+  "tempo": 0.88,
+  "breath": 2.0,
+  "shadowGap": 2.6,
+  "story": [
+    {
+      "index": 1,
+      "file": "line-01.mp3",
+      "dur": 2.565,
+      "words": [
+        {
+          "text": "Every",
+          "start": 0.0,
+          "end": 0.28,
+          "chunk": null,
+          "absStart": 3.0,
+          "absEnd": 3.28
+        },
+        {
+          "text": "morning,",
+          "start": 0.28,
+          "end": 0.62,
+          "chunk": null,
+          "absStart": 3.28,
+          "absEnd": 3.62
+        },
+        {
+          "text": "I",
+          "start": 0.96,
+          "end": 1.02,
+          "chunk": null,
+          "absStart": 3.96,
+          "absEnd": 4.02
+        },
+        {
+          "text": "take",
+          "start": 1.02,
+          "end": 1.22,
+          "chunk": "take-the-bus",
+          "absStart": 4.02,
+          "absEnd": 4.22
+        },
+        {
+          "text": "the",
+          "start": 1.22,
+          "end": 1.4,
+          "chunk": "take-the-bus",
+          "absStart": 4.22,
+          "absEnd": 4.4
+        },
+        {
+          "text": "bus",
+          "start": 1.4,
+          "end": 1.66,
+          "chunk": "take-the-bus",
+          "absStart": 4.4,
+          "absEnd": 4.66
+        },
+        {
+          "text": "near",
+          "start": 1.66,
+          "end": 1.96,
+          "chunk": null,
+          "absStart": 4.66,
+          "absEnd": 4.96
+        },
+        {
+          "text": "my",
+          "start": 1.96,
+          "end": 2.16,
+          "chunk": null,
+          "absStart": 4.96,
+          "absEnd": 5.16
+        },
+        {
+          "text": "house.",
+          "start": 2.16,
+          "end": 2.4,
+          "chunk": null,
+          "absStart": 5.16,
+          "absEnd": 5.4
+        }
+      ],
+      "start": 3.0,
+      "end": 5.565
+    },
+    {
+      "index": 2,
+      "file": "line-02.mp3",
+      "dur": 2.53,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.0,
+          "end": 0.12,
+          "chunk": null,
+          "absStart": 7.565,
+          "absEnd": 7.685
+        },
+        {
+          "text": "take",
+          "start": 0.12,
+          "end": 0.28,
+          "chunk": "take-a-seat",
+          "absStart": 7.685,
+          "absEnd": 7.845
+        },
+        {
+          "text": "a",
+          "start": 0.28,
+          "end": 0.4,
+          "chunk": "take-a-seat",
+          "absStart": 7.845,
+          "absEnd": 7.965
+        },
+        {
+          "text": "seat",
+          "start": 0.4,
+          "end": 0.6,
+          "chunk": "take-a-seat",
+          "absStart": 7.965,
+          "absEnd": 8.165
+        },
+        {
+          "text": "by",
+          "start": 0.6,
+          "end": 0.78,
+          "chunk": null,
+          "absStart": 8.165,
+          "absEnd": 8.345
+        },
+        {
+          "text": "the",
+          "start": 0.78,
+          "end": 0.92,
+          "chunk": null,
+          "absStart": 8.345,
+          "absEnd": 8.485
+        },
+        {
+          "text": "window",
+          "start": 0.92,
+          "end": 1.22,
+          "chunk": null,
+          "absStart": 8.485,
+          "absEnd": 8.785
+        },
+        {
+          "text": "and",
+          "start": 1.22,
+          "end": 1.56,
+          "chunk": null,
+          "absStart": 8.785,
+          "absEnd": 9.125
+        },
+        {
+          "text": "take",
+          "start": 1.56,
+          "end": 1.76,
+          "chunk": "take-a-look",
+          "absStart": 9.125,
+          "absEnd": 9.325
+        },
+        {
+          "text": "a",
+          "start": 1.76,
+          "end": 1.88,
+          "chunk": "take-a-look",
+          "absStart": 9.325,
+          "absEnd": 9.445
+        },
+        {
+          "text": "look",
+          "start": 1.88,
+          "end": 2.02,
+          "chunk": "take-a-look",
+          "absStart": 9.445,
+          "absEnd": 9.585
+        },
+        {
+          "text": "at",
+          "start": 2.02,
+          "end": 2.12,
+          "chunk": null,
+          "absStart": 9.585,
+          "absEnd": 9.685
+        },
+        {
+          "text": "the",
+          "start": 2.12,
+          "end": 2.24,
+          "chunk": null,
+          "absStart": 9.685,
+          "absEnd": 9.805
+        },
+        {
+          "text": "river.",
+          "start": 2.24,
+          "end": 2.4,
+          "chunk": null,
+          "absStart": 9.805,
+          "absEnd": 9.965
+        }
+      ],
+      "start": 7.565,
+      "end": 10.095
+    },
+    {
+      "index": 3,
+      "file": "line-03.mp3",
+      "dur": 3.448,
+      "words": [
+        {
+          "text": "The",
+          "start": 0.0,
+          "end": 0.32,
+          "chunk": null,
+          "absStart": 12.095,
+          "absEnd": 12.415
+        },
+        {
+          "text": "driver",
+          "start": 0.32,
+          "end": 0.52,
+          "chunk": null,
+          "absStart": 12.415,
+          "absEnd": 12.615
+        },
+        {
+          "text": "says,",
+          "start": 0.52,
+          "end": 0.92,
+          "chunk": null,
+          "absStart": 12.615,
+          "absEnd": 13.015
+        },
+        {
+          "text": "take",
+          "start": 1.38,
+          "end": 1.68,
+          "chunk": "take-your-time",
+          "absStart": 13.475,
+          "absEnd": 13.775
+        },
+        {
+          "text": "your",
+          "start": 1.68,
+          "end": 1.88,
+          "chunk": "take-your-time",
+          "absStart": 13.775,
+          "absEnd": 13.975
+        },
+        {
+          "text": "time",
+          "start": 1.88,
+          "end": 2.24,
+          "chunk": "take-your-time",
+          "absStart": 13.975,
+          "absEnd": 14.335
+        },
+        {
+          "text": "with",
+          "start": 2.24,
+          "end": 2.84,
+          "chunk": null,
+          "absStart": 14.335,
+          "absEnd": 14.935
+        },
+        {
+          "text": "a",
+          "start": 2.84,
+          "end": 2.92,
+          "chunk": null,
+          "absStart": 14.935,
+          "absEnd": 15.015
+        },
+        {
+          "text": "big",
+          "start": 2.92,
+          "end": 3.08,
+          "chunk": null,
+          "absStart": 15.015,
+          "absEnd": 15.175
+        },
+        {
+          "text": "smile.",
+          "start": 3.08,
+          "end": 3.26,
+          "chunk": null,
+          "absStart": 15.175,
+          "absEnd": 15.355
+        }
+      ],
+      "start": 12.095,
+      "end": 15.543
+    },
+    {
+      "index": 4,
+      "file": "line-04.mp3",
+      "dur": 3.054,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.0,
+          "end": 0.4,
+          "chunk": null,
+          "absStart": 17.543,
+          "absEnd": 17.943
+        },
+        {
+          "text": "take",
+          "start": 0.4,
+          "end": 0.56,
+          "chunk": "take-it-easy",
+          "absStart": 17.943,
+          "absEnd": 18.103
+        },
+        {
+          "text": "it",
+          "start": 0.56,
+          "end": 0.7,
+          "chunk": "take-it-easy",
+          "absStart": 18.103,
+          "absEnd": 18.243
+        },
+        {
+          "text": "easy",
+          "start": 0.7,
+          "end": 0.9,
+          "chunk": "take-it-easy",
+          "absStart": 18.243,
+          "absEnd": 18.443
+        },
+        {
+          "text": "and",
+          "start": 0.9,
+          "end": 1.66,
+          "chunk": null,
+          "absStart": 18.443,
+          "absEnd": 19.203
+        },
+        {
+          "text": "watch",
+          "start": 1.66,
+          "end": 1.92,
+          "chunk": null,
+          "absStart": 19.203,
+          "absEnd": 19.463
+        },
+        {
+          "text": "the",
+          "start": 1.92,
+          "end": 2.1,
+          "chunk": null,
+          "absStart": 19.463,
+          "absEnd": 19.643
+        },
+        {
+          "text": "city",
+          "start": 2.1,
+          "end": 2.3,
+          "chunk": null,
+          "absStart": 19.643,
+          "absEnd": 19.843
+        },
+        {
+          "text": "wake",
+          "start": 2.3,
+          "end": 2.56,
+          "chunk": null,
+          "absStart": 19.843,
+          "absEnd": 20.103
+        },
+        {
+          "text": "up.",
+          "start": 2.56,
+          "end": 2.82,
+          "chunk": null,
+          "absStart": 20.103,
+          "absEnd": 20.363
+        }
+      ],
+      "start": 17.543,
+      "end": 20.597
+    },
+    {
+      "index": 5,
+      "file": "line-05.mp3",
+      "dur": 2.316,
+      "words": [
+        {
+          "text": "Traffic",
+          "start": 0.0,
+          "end": 0.56,
+          "chunk": null,
+          "absStart": 22.597,
+          "absEnd": 23.157
+        },
+        {
+          "text": "can",
+          "start": 0.56,
+          "end": 0.78,
+          "chunk": null,
+          "absStart": 23.157,
+          "absEnd": 23.377
+        },
+        {
+          "text": "take",
+          "start": 0.78,
+          "end": 0.96,
+          "chunk": "take-up",
+          "absStart": 23.377,
+          "absEnd": 23.557
+        },
+        {
+          "text": "up",
+          "start": 0.96,
+          "end": 1.14,
+          "chunk": "take-up",
+          "absStart": 23.557,
+          "absEnd": 23.737
+        },
+        {
+          "text": "my",
+          "start": 1.14,
+          "end": 1.32,
+          "chunk": null,
+          "absStart": 23.737,
+          "absEnd": 23.917
+        },
+        {
+          "text": "whole",
+          "start": 1.32,
+          "end": 1.56,
+          "chunk": null,
+          "absStart": 23.917,
+          "absEnd": 24.157
+        },
+        {
+          "text": "morning,",
+          "start": 1.56,
+          "end": 1.94,
+          "chunk": null,
+          "absStart": 24.157,
+          "absEnd": 24.537
+        },
+        {
+          "text": "son.",
+          "start": 1.94,
+          "end": 2.22,
+          "chunk": null,
+          "absStart": 24.537,
+          "absEnd": 24.817
+        }
+      ],
+      "start": 22.597,
+      "end": 24.913
+    },
+    {
+      "index": 6,
+      "file": "line-06.mp3",
+      "dur": 3.753,
+      "words": [
+        {
+          "text": "At",
+          "start": 0.0,
+          "end": 0.16,
+          "chunk": null,
+          "absStart": 26.913,
+          "absEnd": 27.073
+        },
+        {
+          "text": "the",
+          "start": 0.16,
+          "end": 0.26,
+          "chunk": null,
+          "absStart": 27.073,
+          "absEnd": 27.173
+        },
+        {
+          "text": "office",
+          "start": 0.26,
+          "end": 0.5,
+          "chunk": null,
+          "absStart": 27.173,
+          "absEnd": 27.413
+        },
+        {
+          "text": "stop",
+          "start": 0.5,
+          "end": 0.9,
+          "chunk": null,
+          "absStart": 27.413,
+          "absEnd": 27.813
+        },
+        {
+          "text": "I",
+          "start": 0.9,
+          "end": 1.18,
+          "chunk": null,
+          "absStart": 27.813,
+          "absEnd": 28.093
+        },
+        {
+          "text": "take",
+          "start": 1.18,
+          "end": 1.4,
+          "chunk": "take-off",
+          "absStart": 28.093,
+          "absEnd": 28.313
+        },
+        {
+          "text": "off",
+          "start": 1.4,
+          "end": 1.6,
+          "chunk": "take-off",
+          "absStart": 28.313,
+          "absEnd": 28.513
+        },
+        {
+          "text": "my",
+          "start": 1.6,
+          "end": 1.8,
+          "chunk": null,
+          "absStart": 28.513,
+          "absEnd": 28.713
+        },
+        {
+          "text": "jacket",
+          "start": 1.8,
+          "end": 2.12,
+          "chunk": null,
+          "absStart": 28.713,
+          "absEnd": 29.033
+        },
+        {
+          "text": "and",
+          "start": 2.12,
+          "end": 2.5,
+          "chunk": null,
+          "absStart": 29.033,
+          "absEnd": 29.413
+        },
+        {
+          "text": "take",
+          "start": 2.5,
+          "end": 2.7,
+          "chunk": "take-a-walk",
+          "absStart": 29.413,
+          "absEnd": 29.613
+        },
+        {
+          "text": "a",
+          "start": 2.7,
+          "end": 2.8,
+          "chunk": "take-a-walk",
+          "absStart": 29.613,
+          "absEnd": 29.713
+        },
+        {
+          "text": "walk",
+          "start": 2.8,
+          "end": 3.02,
+          "chunk": "take-a-walk",
+          "absStart": 29.713,
+          "absEnd": 29.933
+        },
+        {
+          "text": "to",
+          "start": 3.02,
+          "end": 3.22,
+          "chunk": null,
+          "absStart": 29.933,
+          "absEnd": 30.133
+        },
+        {
+          "text": "my",
+          "start": 3.22,
+          "end": 3.36,
+          "chunk": null,
+          "absStart": 30.133,
+          "absEnd": 30.273
+        },
+        {
+          "text": "building.",
+          "start": 3.36,
+          "end": 3.56,
+          "chunk": null,
+          "absStart": 30.273,
+          "absEnd": 30.473
+        }
+      ],
+      "start": 26.913,
+      "end": 30.666
+    },
+    {
+      "index": 7,
+      "file": "line-07.mp3",
+      "dur": 2.324,
+      "words": [
+        {
+          "text": "Marta",
+          "start": 0.0,
+          "end": 0.4,
+          "chunk": null,
+          "absStart": 32.666,
+          "absEnd": 33.066
+        },
+        {
+          "text": "always",
+          "start": 0.4,
+          "end": 0.62,
+          "chunk": null,
+          "absStart": 33.066,
+          "absEnd": 33.286
+        },
+        {
+          "text": "takes",
+          "start": 0.62,
+          "end": 0.94,
+          "chunk": "take-the-bus",
+          "absStart": 33.286,
+          "absEnd": 33.606
+        },
+        {
+          "text": "the",
+          "start": 0.94,
+          "end": 1.14,
+          "chunk": "take-the-bus",
+          "absStart": 33.606,
+          "absEnd": 33.806
+        },
+        {
+          "text": "bus",
+          "start": 1.14,
+          "end": 1.36,
+          "chunk": "take-the-bus",
+          "absStart": 33.806,
+          "absEnd": 34.026
+        },
+        {
+          "text": "right",
+          "start": 1.36,
+          "end": 1.62,
+          "chunk": null,
+          "absStart": 34.026,
+          "absEnd": 34.286
+        },
+        {
+          "text": "behind",
+          "start": 1.62,
+          "end": 1.86,
+          "chunk": null,
+          "absStart": 34.286,
+          "absEnd": 34.526
+        },
+        {
+          "text": "me.",
+          "start": 1.86,
+          "end": 2.24,
+          "chunk": null,
+          "absStart": 34.526,
+          "absEnd": 34.906
+        }
+      ],
+      "start": 32.666,
+      "end": 34.99
+    },
+    {
+      "index": 8,
+      "file": "line-08.mp3",
+      "dur": 2.012,
+      "words": [
+        {
+          "text": "We",
+          "start": 0.0,
+          "end": 0.3,
+          "chunk": null,
+          "absStart": 36.99,
+          "absEnd": 37.29
+        },
+        {
+          "text": "take",
+          "start": 0.3,
+          "end": 0.48,
+          "chunk": "take-a-look",
+          "absStart": 37.29,
+          "absEnd": 37.47
+        },
+        {
+          "text": "a",
+          "start": 0.48,
+          "end": 0.6,
+          "chunk": "take-a-look",
+          "absStart": 37.47,
+          "absEnd": 37.59
+        },
+        {
+          "text": "look",
+          "start": 0.6,
+          "end": 0.74,
+          "chunk": "take-a-look",
+          "absStart": 37.59,
+          "absEnd": 37.73
+        },
+        {
+          "text": "at",
+          "start": 0.74,
+          "end": 0.86,
+          "chunk": null,
+          "absStart": 37.73,
+          "absEnd": 37.85
+        },
+        {
+          "text": "the",
+          "start": 0.86,
+          "end": 0.94,
+          "chunk": null,
+          "absStart": 37.85,
+          "absEnd": 37.93
+        },
+        {
+          "text": "tall",
+          "start": 0.94,
+          "end": 1.16,
+          "chunk": null,
+          "absStart": 37.93,
+          "absEnd": 38.15
+        },
+        {
+          "text": "buildings",
+          "start": 1.16,
+          "end": 1.6,
+          "chunk": null,
+          "absStart": 38.15,
+          "absEnd": 38.59
+        },
+        {
+          "text": "together.",
+          "start": 1.6,
+          "end": 1.86,
+          "chunk": null,
+          "absStart": 38.59,
+          "absEnd": 38.85
+        }
+      ],
+      "start": 36.99,
+      "end": 39.002
+    },
+    {
+      "index": 9,
+      "file": "line-09.mp3",
+      "dur": 2.537,
+      "words": [
+        {
+          "text": "Take",
+          "start": 0.0,
+          "end": 0.52,
+          "chunk": "take-care",
+          "absStart": 41.002,
+          "absEnd": 41.522
+        },
+        {
+          "text": "care",
+          "start": 0.52,
+          "end": 0.74,
+          "chunk": "take-care",
+          "absStart": 41.522,
+          "absEnd": 41.742
+        },
+        {
+          "text": "of",
+          "start": 0.74,
+          "end": 0.88,
+          "chunk": null,
+          "absStart": 41.742,
+          "absEnd": 41.882
+        },
+        {
+          "text": "the",
+          "start": 0.88,
+          "end": 0.96,
+          "chunk": null,
+          "absStart": 41.882,
+          "absEnd": 41.962
+        },
+        {
+          "text": "day",
+          "start": 0.96,
+          "end": 1.2,
+          "chunk": null,
+          "absStart": 41.962,
+          "absEnd": 42.202
+        },
+        {
+          "text": "Marty",
+          "start": 1.2,
+          "end": 1.7,
+          "chunk": null,
+          "absStart": 42.202,
+          "absEnd": 42.702
+        },
+        {
+          "text": "says",
+          "start": 1.7,
+          "end": 1.98,
+          "chunk": null,
+          "absStart": 42.702,
+          "absEnd": 42.982
+        },
+        {
+          "text": "at",
+          "start": 1.98,
+          "end": 2.18,
+          "chunk": null,
+          "absStart": 42.982,
+          "absEnd": 43.182
+        },
+        {
+          "text": "the",
+          "start": 2.18,
+          "end": 2.24,
+          "chunk": null,
+          "absStart": 43.182,
+          "absEnd": 43.242
+        },
+        {
+          "text": "door",
+          "start": 2.24,
+          "end": 2.4,
+          "chunk": null,
+          "absStart": 43.242,
+          "absEnd": 43.402
+        }
+      ],
+      "start": 41.002,
+      "end": 43.539
+    },
+    {
+      "index": 10,
+      "file": "line-10.mp3",
+      "dur": 4.693,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.74,
+          "end": 1.16,
+          "chunk": null,
+          "absStart": 46.279,
+          "absEnd": 46.699
+        },
+        {
+          "text": "take",
+          "start": 1.16,
+          "end": 1.4,
+          "chunk": "take-the-bus",
+          "absStart": 46.699,
+          "absEnd": 46.939
+        },
+        {
+          "text": "the",
+          "start": 1.4,
+          "end": 1.56,
+          "chunk": "take-the-bus",
+          "absStart": 46.939,
+          "absEnd": 47.099
+        },
+        {
+          "text": "bus",
+          "start": 1.56,
+          "end": 1.78,
+          "chunk": "take-the-bus",
+          "absStart": 47.099,
+          "absEnd": 47.319
+        },
+        {
+          "text": "home",
+          "start": 1.78,
+          "end": 2.04,
+          "chunk": null,
+          "absStart": 47.319,
+          "absEnd": 47.579
+        },
+        {
+          "text": "at",
+          "start": 2.04,
+          "end": 2.24,
+          "chunk": null,
+          "absStart": 47.579,
+          "absEnd": 47.779
+        },
+        {
+          "text": "night",
+          "start": 2.24,
+          "end": 2.5,
+          "chunk": null,
+          "absStart": 47.779,
+          "absEnd": 48.039
+        },
+        {
+          "text": "and",
+          "start": 2.5,
+          "end": 3.18,
+          "chunk": null,
+          "absStart": 48.039,
+          "absEnd": 48.719
+        },
+        {
+          "text": "take",
+          "start": 3.18,
+          "end": 3.36,
+          "chunk": "take-a-seat",
+          "absStart": 48.719,
+          "absEnd": 48.899
+        },
+        {
+          "text": "a",
+          "start": 3.36,
+          "end": 3.5,
+          "chunk": "take-a-seat",
+          "absStart": 48.899,
+          "absEnd": 49.039
+        },
+        {
+          "text": "seat",
+          "start": 3.5,
+          "end": 3.7,
+          "chunk": "take-a-seat",
+          "absStart": 49.039,
+          "absEnd": 49.239
+        },
+        {
+          "text": "by",
+          "start": 3.7,
+          "end": 3.88,
+          "chunk": null,
+          "absStart": 49.239,
+          "absEnd": 49.419
+        },
+        {
+          "text": "the",
+          "start": 3.88,
+          "end": 4.0,
+          "chunk": null,
+          "absStart": 49.419,
+          "absEnd": 49.539
+        },
+        {
+          "text": "window",
+          "start": 4.0,
+          "end": 4.28,
+          "chunk": null,
+          "absStart": 49.539,
+          "absEnd": 49.819
+        },
+        {
+          "text": "again.",
+          "start": 4.28,
+          "end": 4.54,
+          "chunk": null,
+          "absStart": 49.819,
+          "absEnd": 50.079
+        }
+      ],
+      "start": 45.539,
+      "end": 50.232
+    },
+    {
+      "index": 11,
+      "file": "line-11.mp3",
+      "dur": 4.148,
+      "words": [
+        {
+          "text": "I",
+          "start": 0.0,
+          "end": 0.44,
+          "chunk": null,
+          "absStart": 52.232,
+          "absEnd": 52.672
+        },
+        {
+          "text": "take",
+          "start": 0.44,
+          "end": 0.62,
+          "chunk": "take-a-walk",
+          "absStart": 52.672,
+          "absEnd": 52.852
+        },
+        {
+          "text": "a",
+          "start": 0.62,
+          "end": 0.76,
+          "chunk": "take-a-walk",
+          "absStart": 52.852,
+          "absEnd": 52.992
+        },
+        {
+          "text": "walk",
+          "start": 0.76,
+          "end": 1.02,
+          "chunk": "take-a-walk",
+          "absStart": 52.992,
+          "absEnd": 53.252
+        },
+        {
+          "text": "from",
+          "start": 1.02,
+          "end": 1.28,
+          "chunk": null,
+          "absStart": 53.252,
+          "absEnd": 53.512
+        },
+        {
+          "text": "the",
+          "start": 1.28,
+          "end": 1.4,
+          "chunk": null,
+          "absStart": 53.512,
+          "absEnd": 53.632
+        },
+        {
+          "text": "stop",
+          "start": 1.4,
+          "end": 1.68,
+          "chunk": null,
+          "absStart": 53.632,
+          "absEnd": 53.912
+        },
+        {
+          "text": "to",
+          "start": 1.68,
+          "end": 1.94,
+          "chunk": null,
+          "absStart": 53.912,
+          "absEnd": 54.172
+        },
+        {
+          "text": "my",
+          "start": 1.94,
+          "end": 2.1,
+          "chunk": null,
+          "absStart": 54.172,
+          "absEnd": 54.332
+        },
+        {
+          "text": "street",
+          "start": 2.1,
+          "end": 2.54,
+          "chunk": null,
+          "absStart": 54.332,
+          "absEnd": 54.772
+        },
+        {
+          "text": "under",
+          "start": 2.54,
+          "end": 3.18,
+          "chunk": null,
+          "absStart": 54.772,
+          "absEnd": 55.412
+        },
+        {
+          "text": "the",
+          "start": 3.18,
+          "end": 3.4,
+          "chunk": null,
+          "absStart": 55.412,
+          "absEnd": 55.632
+        },
+        {
+          "text": "warm",
+          "start": 3.4,
+          "end": 3.68,
+          "chunk": null,
+          "absStart": 55.632,
+          "absEnd": 55.912
+        },
+        {
+          "text": "light.",
+          "start": 3.68,
+          "end": 4.04,
+          "chunk": null,
+          "absStart": 55.912,
+          "absEnd": 56.272
+        }
+      ],
+      "start": 52.232,
+      "end": 56.38
+    },
+    {
+      "index": 12,
+      "file": "line-12.mp3",
+      "dur": 4.245,
+      "words": [
+        {
+          "text": "Tomorrow",
+          "start": 0.0,
+          "end": 0.32,
+          "chunk": null,
+          "absStart": 58.38,
+          "absEnd": 58.7
+        },
+        {
+          "text": "I",
+          "start": 0.32,
+          "end": 0.8,
+          "chunk": null,
+          "absStart": 58.7,
+          "absEnd": 59.18
+        },
+        {
+          "text": "take",
+          "start": 0.8,
+          "end": 1.0,
+          "chunk": null,
+          "absStart": 59.18,
+          "absEnd": 59.38
+        },
+        {
+          "text": "the",
+          "start": 1.0,
+          "end": 1.16,
+          "chunk": null,
+          "absStart": 59.38,
+          "absEnd": 59.54
+        },
+        {
+          "text": "bus",
+          "start": 1.16,
+          "end": 1.36,
+          "chunk": null,
+          "absStart": 59.54,
+          "absEnd": 59.74
+        },
+        {
+          "text": "early",
+          "start": 1.36,
+          "end": 1.68,
+          "chunk": null,
+          "absStart": 59.74,
+          "absEnd": 60.06
+        },
+        {
+          "text": "and",
+          "start": 1.68,
+          "end": 2.2,
+          "chunk": null,
+          "absStart": 60.06,
+          "absEnd": 60.58
+        },
+        {
+          "text": "take",
+          "start": 2.2,
+          "end": 2.38,
+          "chunk": "take-care-of",
+          "absStart": 60.58,
+          "absEnd": 60.76
+        },
+        {
+          "text": "care",
+          "start": 2.38,
+          "end": 2.6,
+          "chunk": "take-care-of",
+          "absStart": 60.76,
+          "absEnd": 60.98
+        },
+        {
+          "text": "of",
+          "start": 2.6,
+          "end": 2.7,
+          "chunk": "take-care-of",
+          "absStart": 60.98,
+          "absEnd": 61.08
+        },
+        {
+          "text": "my",
+          "start": 2.7,
+          "end": 2.84,
+          "chunk": null,
+          "absStart": 61.08,
+          "absEnd": 61.22
+        },
+        {
+          "text": "plants",
+          "start": 2.84,
+          "end": 3.1,
+          "chunk": null,
+          "absStart": 61.22,
+          "absEnd": 61.48
+        },
+        {
+          "text": "with",
+          "start": 3.1,
+          "end": 3.42,
+          "chunk": null,
+          "absStart": 61.48,
+          "absEnd": 61.8
+        },
+        {
+          "text": "a",
+          "start": 3.42,
+          "end": 3.5,
+          "chunk": null,
+          "absStart": 61.8,
+          "absEnd": 61.88
+        },
+        {
+          "text": "slow",
+          "start": 3.5,
+          "end": 3.74,
+          "chunk": null,
+          "absStart": 61.88,
+          "absEnd": 62.12
+        },
+        {
+          "text": "morning.",
+          "start": 3.74,
+          "end": 4.1,
+          "chunk": null,
+          "absStart": 62.12,
+          "absEnd": 62.48
+        }
+      ],
+      "start": 58.38,
+      "end": 62.625
+    }
+  ],
+  "shadowStart": 66.025,
+  "shadow": [
+    {
+      "index": 1,
+      "file": "line-01.mp3",
+      "dur": 2.565,
+      "start": 66.025,
+      "end": 68.59
+    },
+    {
+      "index": 2,
+      "file": "line-02.mp3",
+      "dur": 2.53,
+      "start": 71.19,
+      "end": 73.72
+    },
+    {
+      "index": 3,
+      "file": "line-03.mp3",
+      "dur": 3.448,
+      "start": 76.32,
+      "end": 79.768
+    },
+    {
+      "index": 4,
+      "file": "line-04.mp3",
+      "dur": 3.054,
+      "start": 82.368,
+      "end": 85.422
+    },
+    {
+      "index": 5,
+      "file": "line-05.mp3",
+      "dur": 2.316,
+      "start": 88.022,
+      "end": 90.338
+    },
+    {
+      "index": 6,
+      "file": "line-06.mp3",
+      "dur": 3.753,
+      "start": 92.938,
+      "end": 96.691
+    },
+    {
+      "index": 7,
+      "file": "line-07.mp3",
+      "dur": 2.324,
+      "start": 99.291,
+      "end": 101.615
+    },
+    {
+      "index": 8,
+      "file": "line-08.mp3",
+      "dur": 2.012,
+      "start": 104.215,
+      "end": 106.227
+    },
+    {
+      "index": 9,
+      "file": "line-09.mp3",
+      "dur": 2.537,
+      "start": 108.827,
+      "end": 111.364
+    },
+    {
+      "index": 10,
+      "file": "line-10.mp3",
+      "dur": 4.693,
+      "start": 113.964,
+      "end": 118.657
+    },
+    {
+      "index": 11,
+      "file": "line-11.mp3",
+      "dur": 4.148,
+      "start": 121.257,
+      "end": 125.405
+    },
+    {
+      "index": 12,
+      "file": "line-12.mp3",
+      "dur": 4.245,
+      "start": 128.005,
+      "end": 132.25
+    }
+  ],
+  "total": 137.85
+}

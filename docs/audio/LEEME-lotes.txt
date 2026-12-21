@@ -1,0 +1,9 @@
+LOTES DE SPEECHMA — Verbos Madre (TAKE a COME)
+
+1. Abre SpeechMA con la voz Adam HD (la misma de GET).
+2. Pega el contenido de cada archivo docs/audio/lotes/<verbo>-historia-<n>.txt, genera y descarga el MP3.
+3. Renombra cada MP3 EXACTO como el txt pero .mp3 (ej: take-historia-1.mp3) y guárdalo en esta carpeta: videos/lotes-speechma/
+4. Avísame y yo corto, armo y renderizo cada video.
+
+Orden sugerido: take-historia-1 a 5, make-historia-1 a 5, go-1 a 5, do-1 a 5, put-1 a 5, have-1 a 5, come-1 a 5. Total 35 lotes (12 líneas cada uno).
+Nota: el guion largo (—) va como guion simple (-) a propósito, para que la voz no haga pausas raras.

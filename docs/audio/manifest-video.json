@@ -1,0 +1,704 @@
+{
+  "stories": {
+    "take-1": {
+      "verb": "take",
+      "n": 1,
+      "title": "The Morning Bus",
+      "lines": [
+        "Every morning, I take the bus near my house.",
+        "I take a seat by the window and take a look at the river.",
+        "The driver says, \"Take your time,\" with a big smile.",
+        "I take it easy and watch the city wake up.",
+        "Traffic can take up my whole morning sometimes.",
+        "At the office stop, I take off my jacket and take a walk to my building.",
+        "Marta always takes the bus right behind me.",
+        "We take a look at the tall buildings together.",
+        "\"Take care today,\" Marta says at the door.",
+        "I take the bus home at night and take a seat by the window again.",
+        "I take a walk from the stop to my street under the warm lights.",
+        "Tomorrow, I take the bus early and take care of my plants with a slow morning."
+      ],
+      "outDir": "videos/take-historia-1/audio"
+    },
+    "take-2": {
+      "verb": "take",
+      "n": 2,
+      "title": "At the Office",
+      "lines": [
+        "At nine, the meeting takes place in a small bright room.",
+        "I take notes while my boss talks about the new project.",
+        "We take part in the plan and take turns speaking.",
+        "A long report can take up my whole afternoon.",
+        "I take a look at the numbers again after lunch.",
+        "At three, we take a break and drink coffee together.",
+        "Marta takes care of the files and the plant by the window.",
+        "We take care of the office cat and his food on Fridays.",
+        "Everyone takes a seat around the big table.",
+        "The boss says, \"Take your time, and take it easy today.\"",
+        "Before leaving, I take a look at my notes one more time.",
+        "I take the bus home and leave the office worries behind."
+      ],
+      "outDir": "videos/take-historia-2/audio"
+    },
+    "take-3": {
+      "verb": "take",
+      "n": 3,
+      "title": "At the Market",
+      "lines": [
+        "On Saturday, we take a walk to the big market.",
+        "I take a photo of the fruit stalls for my sister.",
+        "We take a look at the fish, the bread, and the flowers.",
+        "Don Luis takes care of his stall with a happy voice.",
+        "\"Take your time,\" he says. \"Take it easy, look slowly.\"",
+        "We take turns carrying the heavy bag of oranges.",
+        "I take care of the money in my pocket.",
+        "At the corner café, we take a seat and rest.",
+        "Marta takes a photo of our coffee and laughs.",
+        "The street fair takes place every Saturday here.",
+        "We take part in the music and dance a little.",
+        "\"Take care!\" Don Luis shouts as we take the bus home."
+      ],
+      "outDir": "videos/take-historia-3/audio"
+    },
+    "take-4": {
+      "verb": "take",
+      "n": 4,
+      "title": "Back Home",
+      "lines": [
+        "At my door, I take off my shoes and my jacket.",
+        "I take a shower and wash off the long day.",
+        "We take a break on the sofa with warm tea.",
+        "My little dog takes a nap by my feet.",
+        "I take care of dinner while Marta sets the table.",
+        "\"Take your time,\" she says. \"Take it easy tonight.\"",
+        "After dinner, we take a walk around the block.",
+        "We take a look at the moon over the rooftops.",
+        "I take notes for tomorrow on the kitchen table.",
+        "We take turns reading one page of a storybook.",
+        "\"Take care, see you tomorrow,\" Marta whispers at her door.",
+        "I take a seat by the window and take a look at the quiet street."
+      ],
+      "outDir": "videos/take-historia-4/audio"
+    },
+    "take-5": {
+      "verb": "take",
+      "n": 5,
+      "title": "Questions on the Way",
+      "lines": [
+        "Do you take the bus to work? - Yes, I take the bus before eight.",
+        "Shall we take a walk after dinner? - Yes, let's take a walk by the river.",
+        "When will the plane take off? - It will take off at six.",
+        "Would you like to take a seat? - Thanks, I'll take a seat by the window.",
+        "Can I take a look at the menu? - Of course, take a look.",
+        "Do you take it easy on Sundays? - Yes, I take it easy all day.",
+        "Can you take care of my dog this weekend? - Yes, I'll take care of him.",
+        "Do we take a break at noon? - Yes, we take a break at one.",
+        "Do you take notes in class? - Yes, I always take notes.",
+        "Will she take part in the race? - Yes, she'll take part in it.",
+        "Can you take a photo of us? - Sure, I'll take a photo of you.",
+        "Do you take a shower in the morning? - Yes, I take a shower before work."
+      ],
+      "outDir": "videos/take-historia-5/audio"
+    },
+    "make-1": {
+      "verb": "make",
+      "n": 1,
+      "title": "My Small Apartment",
+      "lines": [
+        "I make the bed and open my small kitchen window.",
+        "I make coffee and make breakfast with warm bread.",
+        "Today I make a decision: I walk to work, not the bus.",
+        "I make a list for the day on the fridge.",
+        "I make sure my keys and phone are in my bag.",
+        "Marta makes a call to me from the street.",
+        "We make time to talk by the door.",
+        "I make a mistake and forget my notebook at home.",
+        "I make a plan to come back for it at lunch.",
+        "At night, I make dinner slowly and rest.",
+        "Before bed, I make a list for tomorrow.",
+        "I make sure the door is closed and dream of a good day."
+      ],
+      "outDir": "videos/make-historia-1/audio"
+    },
+    "make-2": {
+      "verb": "make",
+      "n": 2,
+      "title": "The New Project",
+      "lines": [
+        "Today we make a plan for the new project together.",
+        "I make a list of things to do before noon.",
+        "Marta makes a call to a client about the schedule.",
+        "We make a decision and choose the blue design.",
+        "I make a mistake with one number on the page.",
+        "Marta makes sure every number is correct.",
+        "We make time to help the new intern, Leo.",
+        "Leo makes friends with everyone before lunch.",
+        "The boss says our small team can make money with this idea.",
+        "We make a noise of joy when the client says yes.",
+        "I make a call to my mother with the good news.",
+        "Before leaving, I make sure my list is complete."
+      ],
+      "outDir": "videos/make-historia-2/audio"
+    },
+    "make-3": {
+      "verb": "make",
+      "n": 3,
+      "title": "The Street Fair",
+      "lines": [
+        "At the street fair, we make friends with Don Luis' neighbors.",
+        "Marta makes a card for the fair's oldest singer.",
+        "A band makes a big noise with drums and trumpets.",
+        "I make a decision and buy a red hat.",
+        "Don Luis makes sure we try his warm cake.",
+        "We make a cake disappear in one minute!",
+        "Leo makes a mess with blue paint on his hands.",
+        "We make time to paint a small banner together.",
+        "The fair makes money for the children's park.",
+        "Marta makes a call to her sister about the fair.",
+        "I make a list of new friends and their names.",
+        "We make it home tired, happy, and full of music."
+      ],
+      "outDir": "videos/make-historia-3/audio"
+    },
+    "make-4": {
+      "verb": "make",
+      "n": 4,
+      "title": "A Small Celebration",
+      "lines": [
+        "Today we make a plan: a surprise dinner for Marta.",
+        "I make a list of food, flowers, and music.",
+        "In the morning I make the bed and clean the sofa.",
+        "I make a call to Don Luis for a special cake.",
+        "Leo makes a card with a big yellow sun.",
+        "We make sure Marta knows nothing about tonight.",
+        "I make dinner while Leo makes a mess with flour.",
+        "We make a cake with strawberries and cream.",
+        "When Marta opens the door, we make a big happy noise.",
+        "We make time to eat, sing, and laugh together.",
+        "Marta makes friends with Leo's little sister in one minute.",
+        "We make it a night to remember - my small home feels big with friends."
+      ],
+      "outDir": "videos/make-historia-4/audio"
+    },
+    "make-5": {
+      "verb": "make",
+      "n": 5,
+      "title": "Ask Me Anything",
+      "lines": [
+        "Do you make the bed every morning? - Yes, I make the bed right after I wake up.",
+        "Do you make coffee after lunch? - Yes, I make coffee at three.",
+        "Do you make breakfast on Sundays? - Yes, I make breakfast with the kids.",
+        "Shall we make dinner together? - OK, let's make dinner at seven.",
+        "Do you make a call to your mom every day? - Yes, I make a call every evening.",
+        "Do you make a list before shopping? - Yes, I make a list on Sundays.",
+        "Are we going to make a plan for the trip? - Yes, let's make a plan tonight.",
+        "Should I make a decision today? - Yes, make a decision before noon.",
+        "Did I make a mistake with the address? - No, you did not make a mistake; the address is right.",
+        "Do you make sure the door is locked? - Yes, I make sure it's locked every night.",
+        "How do you make friends in a new city? - I make friends at work and in the park.",
+        "Do you make a cake for birthdays? - Yes, I make a cake for everyone."
+      ],
+      "outDir": "videos/make-historia-5/audio"
+    },
+    "go-1": {
+      "verb": "go",
+      "n": 1,
+      "title": "Going to Work",
+      "lines": [
+        "Every morning, I go to work early.",
+        "I go out of my door and go by bus.",
+        "Marta and I go together to the stop.",
+        "We go along the river slowly.",
+        "The bus goes around the old square.",
+        "At the office, I go in with a smile.",
+        "My boss says, \"Go ahead, start your day.\"",
+        "I go up the stairs to my desk.",
+        "At noon, I go back home for lunch.",
+        "After lunch, I go out again and go to work on foot.",
+        "Leo goes through the door with coffee.",
+        "We go on with our work until six."
+      ],
+      "outDir": "videos/go-historia-1/audio"
+    },
+    "go-2": {
+      "verb": "go",
+      "n": 2,
+      "title": "A Trip to the Coast",
+      "lines": [
+        "On Saturday, we go away for one day.",
+        "Leo and I go with Marta to the coast road.",
+        "We go by train to the small town.",
+        "The train goes through green hills.",
+        "We go over a long bridge together.",
+        "We go along the beach all morning.",
+        "At noon, we go around the little port.",
+        "A sign says, \"Go straight to the beach.\"",
+        "We go out on a small boat.",
+        "The boat goes on slowly in the sun.",
+        "At five, we go back to the station.",
+        "At night, we go home tired and happy."
+      ],
+      "outDir": "videos/go-historia-2/audio"
+    },
+    "go-3": {
+      "verb": "go",
+      "n": 3,
+      "title": "Going Up the Hill",
+      "lines": [
+        "On Sunday, we go out early to the hill.",
+        "Leo and I go together with Marta.",
+        "We go up the stone steps slowly.",
+        "We go through the trees and go along the river.",
+        "\"Go ahead,\" Marta says. \"I am right here.\"",
+        "We go straight to the top of the hill.",
+        "We go around the old tower and rest.",
+        "From the top, we go down to the lake.",
+        "We go over a small wooden bridge.",
+        "The path goes on under the trees.",
+        "At noon, we go back to the village.",
+        "We go home with flowers in our hands."
+      ],
+      "outDir": "videos/go-historia-3/audio"
+    },
+    "go-4": {
+      "verb": "go",
+      "n": 4,
+      "title": "After the Rain",
+      "lines": [
+        "After the rain, I go over to Don Luis's market.",
+        "I go in and say hello to Marta.",
+        "We go out with boxes of fruit.",
+        "Leo goes by bike to help us.",
+        "He goes through the wet street slowly.",
+        "We go around the puddles with the boxes.",
+        "\"Go on,\" Don Luis says. \"The market opens tomorrow.\"",
+        "I go with Leo and carry the last box.",
+        "The rain goes away and the sun comes back.",
+        "At night, we go back home together.",
+        "Tomorrow, Leo goes to work with us again.",
+        "And I go home with a big smile."
+      ],
+      "outDir": "videos/go-historia-4/audio"
+    },
+    "go-5": {
+      "verb": "go",
+      "n": 5,
+      "title": "Going Places",
+      "lines": [
+        "Do you go to work by bus? - Yes, I go to work by bus.",
+        "Do you go home for lunch? - Yes, I go home at noon.",
+        "Shall we go out tonight? - Yes, let's go out at seven.",
+        "Do we go together to the fair? - Yes, we go together on Saturday.",
+        "Can I go with you? - Of course, go with Marta and me.",
+        "Does the bus go by your house? - Yes, it goes by my house every hour.",
+        "When do we go back? - We go back at six.",
+        "Should we go straight home? - No, let's go straight to the market first.",
+        "Do you go up the hill on Sundays? - Yes, we go up in the morning.",
+        "Do you go down to the beach in summer? - Yes, we go down every weekend.",
+        "Are you ready to go on? - Yes, let's go on.",
+        "Do we go in through this door? - Yes, we go in here."
+      ],
+      "outDir": "videos/go-historia-5/audio"
+    },
+    "do-1": {
+      "verb": "do",
+      "n": 1,
+      "title": "At Home",
+      "lines": [
+        "Every morning, I do the dishes after breakfast.",
+        "Marta does the cooking at noon.",
+        "Leo does homework after his class.",
+        "On Friday, I do the laundry with Marta.",
+        "We do the cleaning on Saturday morning.",
+        "I do exercise before work every day.",
+        "On Sunday, I do nothing all afternoon.",
+        "Marta always does something for Don Luis.",
+        "Don Luis does everything for his market.",
+        "I do my best at work every day.",
+        "Leo does well in his new class.",
+        "We do it together, slowly and happy."
+      ],
+      "outDir": "videos/do-historia-1/audio"
+    },
+    "do-2": {
+      "verb": "do",
+      "n": 2,
+      "title": "At the Office",
+      "lines": [
+        "At the office, we do business with new clients.",
+        "I do the math for the new project.",
+        "Leo does the math with a calculator.",
+        "The boss says, \"Do your best today.\"",
+        "Marta does well with the numbers.",
+        "If there is a mistake, we do it over.",
+        "I do everything on my list before noon.",
+        "Marta does something new every Friday.",
+        "We do the shopping for the office party.",
+        "At lunch, I do nothing and drink coffee.",
+        "Leo does it fast and well.",
+        "We do our best until six."
+      ],
+      "outDir": "videos/do-historia-2/audio"
+    },
+    "do-3": {
+      "verb": "do",
+      "n": 3,
+      "title": "The Market Day",
+      "lines": [
+        "On Saturday, we do the shopping at the market.",
+        "Don Luis does me a favor with free oranges.",
+        "Marta does the cooking at home.",
+        "I do the cleaning after lunch.",
+        "Leo does the dishes without a word.",
+        "We can do without sugar this week.",
+        "Marta does something special for dinner.",
+        "Don Luis does everything for his neighbors.",
+        "On Sunday, I do nothing in the morning.",
+        "I do the laundry in the afternoon sun.",
+        "Leo does it well and sings.",
+        "We do well with a small happy house."
+      ],
+      "outDir": "videos/do-historia-3/audio"
+    },
+    "do-4": {
+      "verb": "do",
+      "n": 4,
+      "title": "Leo's Homework",
+      "lines": [
+        "Leo does his homework every evening.",
+        "He does the math with Marta.",
+        "\"Do your best,\" Marta says.",
+        "Leo does it over again.",
+        "Marta does me a favor with the difficult numbers.",
+        "I do nothing but watch and smile.",
+        "Leo does something right at last.",
+        "He does everything alone today.",
+        "Marta says, \"You do well, Leo.\"",
+        "At night, we do exercise in the park.",
+        "Leo does it again tomorrow.",
+        "We all do our best, every day."
+      ],
+      "outDir": "videos/do-historia-4/audio"
+    },
+    "do-5": {
+      "verb": "do",
+      "n": 5,
+      "title": "Do It Today",
+      "lines": [
+        "Do you do the dishes after dinner? - Yes, I do the dishes after dinner.",
+        "Do you do homework every evening? - Yes, I do homework at night.",
+        "Shall we do the shopping on Saturday? - Yes, let's do the shopping together.",
+        "Do you do the cooking or the cleaning? - I do the cooking on weekdays.",
+        "Do you do exercise in the morning? - Yes, I do exercise before work.",
+        "Do you ever do nothing on Sundays? - Yes, I do nothing all day.",
+        "Can you do me a favor today? - Yes, I can do you a favor now.",
+        "Do you do your best at work? - Yes, I do my best every day.",
+        "Do we do it over tomorrow? - Yes, let's do it over.",
+        "Can we do without sugar this week? - Yes, we can do without sugar.",
+        "Do you do the math fast? - No, I do the math slowly.",
+        "Do you do business with Don Luis? - Yes, I do business at his market."
+      ],
+      "outDir": "videos/do-historia-5/audio"
+    },
+    "put-1": {
+      "verb": "put",
+      "n": 1,
+      "title": "Getting Ready",
+      "lines": [
+        "I put on my jacket every morning.",
+        "I put on my shoes by the door.",
+        "We put away the clean dishes together.",
+        "I put down my cup and open the window.",
+        "I put my phone in my bag.",
+        "We put out the lights at night.",
+        "Marta puts her plans in order.",
+        "I put the box aside for Don Luis.",
+        "Leo puts together a small shelf.",
+        "We put the chairs back in their place.",
+        "Marta puts out bread for breakfast.",
+        "I put on my coat and go to work."
+      ],
+      "outDir": "videos/put-historia-1/audio"
+    },
+    "put-2": {
+      "verb": "put",
+      "n": 2,
+      "title": "At the Office",
+      "lines": [
+        "At the office, we put together a new plan.",
+        "Marta puts the papers in order.",
+        "The boss puts Leo in charge of the list.",
+        "I put Don Luis in touch with the boss.",
+        "The secretary puts through my call to Marta.",
+        "We put the meeting off until Monday.",
+        "I put the files away in the drawer.",
+        "Leo puts his hand up in the meeting.",
+        "The boss puts our project on hold for a week.",
+        "Marta puts together the final report.",
+        "I put my phone down and listen.",
+        "We put everything in order before lunch."
+      ],
+      "outDir": "videos/put-historia-2/audio"
+    },
+    "put-3": {
+      "verb": "put",
+      "n": 3,
+      "title": "Moving Day",
+      "lines": [
+        "Today we put up a small shelf for Leo.",
+        "Leo puts down roots in his new street.",
+        "We put the boxes in the corner.",
+        "Marta puts away Leo's books.",
+        "I put back the chairs in their place.",
+        "We put on music and work happily.",
+        "Leo puts some old photos aside.",
+        "Marta puts her plants in order by the window.",
+        "Don Luis puts out bread and cheese for us.",
+        "Leo puts down his new key with a smile.",
+        "We put together Leo's small bed.",
+        "Leo puts his hand up: \"Thank you, friends!\""
+      ],
+      "outDir": "videos/put-historia-3/audio"
+    },
+    "put-4": {
+      "verb": "put",
+      "n": 4,
+      "title": "A Busy Week",
+      "lines": [
+        "This week, we put off our trip to the coast.",
+        "The street noise is hard, but we put up with it.",
+        "We put our trip on hold for a week.",
+        "Marta puts Leo in charge of the market list.",
+        "I put Don Luis in touch with Leo.",
+        "Leo puts through the call to Marta.",
+        "We put away the market boxes together.",
+        "I put my name down for the evening class.",
+        "Marta puts in her hours at the office.",
+        "Leo puts on his best shirt for the fair.",
+        "We put everything back in its place.",
+        "At last, we put down roots in this happy street."
+      ],
+      "outDir": "videos/put-historia-4/audio"
+    },
+    "put-5": {
+      "verb": "put",
+      "n": 5,
+      "title": "Put It There",
+      "lines": [
+        "Do you put on your jacket in winter? - Yes, I put on my jacket every day.",
+        "Do we put away the dishes after dinner? - Yes, we put away the dishes together.",
+        "Do you put your phone down at meals? - Yes, I put my phone down at lunch.",
+        "Shall we put out the lights? - Yes, let's put out the lights now.",
+        "Do you put your photos in order? - Yes, I put my photos in order every Sunday.",
+        "Can we put the meeting off? - Yes, let's put it off until Monday.",
+        "Do you put your hand up in class? - Yes, I put my hand up very often.",
+        "Will Marta put Leo in charge? - Yes, she'll put Leo in charge.",
+        "Can you put me in touch with Don Luis? - Yes, I'll put you in touch with him.",
+        "Do we put the chairs back? - Yes, we put the chairs back now.",
+        "Did you put your books aside? - Yes, I put my books aside yesterday.",
+        "Do you put down roots here? - Yes, I put down roots in this street."
+      ],
+      "outDir": "videos/put-historia-5/audio"
+    },
+    "have-1": {
+      "verb": "have",
+      "n": 1,
+      "title": "A Normal Day",
+      "lines": [
+        "Every morning, I have a shower and have breakfast early.",
+        "Marta has lunch at the office with Leo.",
+        "We have coffee after lunch together.",
+        "I have a meeting at ten every day.",
+        "Leo has a question for the boss.",
+        "Marta has a problem with the printer.",
+        "We have a break at noon.",
+        "I have time for a walk after work.",
+        "At night, we have dinner at home.",
+        "Leo has a chance with his new project.",
+        "We have a good time at the small market.",
+        "I have to go home at six."
+      ],
+      "outDir": "videos/have-historia-1/audio"
+    },
+    "have-2": {
+      "verb": "have",
+      "n": 2,
+      "title": "The Weekend Party",
+      "lines": [
+        "On Saturday, we have a party in the street.",
+        "Don Luis has a day off today.",
+        "We have lunch together in the square.",
+        "Marta has a good time with the music.",
+        "Leo has fun with the children.",
+        "I have coffee with Don Luis.",
+        "We have a look at the old photos.",
+        "Marta has a seat by the band.",
+        "Leo has a break after dancing.",
+        "We have time for dinner together.",
+        "I have a chance to sing one song.",
+        "We have dinner at Don Luis's house."
+      ],
+      "outDir": "videos/have-historia-2/audio"
+    },
+    "have-3": {
+      "verb": "have",
+      "n": 3,
+      "title": "At the Corner Café",
+      "lines": [
+        "This morning, Leo has a problem with homework.",
+        "He has a question for Marta.",
+        "We have breakfast at the corner café.",
+        "I have coffee and have a look at his numbers.",
+        "Marta has a seat with us.",
+        "Leo has a meeting with his teacher.",
+        "He has to finish the work today.",
+        "Marta has time to help him.",
+        "We have a break at eleven.",
+        "Leo has lunch with his classmates.",
+        "He has a chance to do it well.",
+        "I have a good time with my friends."
+      ],
+      "outDir": "videos/have-historia-3/audio"
+    },
+    "have-4": {
+      "verb": "have",
+      "n": 4,
+      "title": "A Day Off",
+      "lines": [
+        "Today I have a day off.",
+        "I have a shower slowly this morning.",
+        "We have breakfast on the balcony.",
+        "Marta has a good time in the sun.",
+        "Leo has fun in the park.",
+        "We have lunch by the river.",
+        "I have time to read a book.",
+        "Marta has a break after lunch.",
+        "We have to go home at five.",
+        "Leo has a party with his cousins.",
+        "We have dinner together at night.",
+        "I have a good time every Sunday."
+      ],
+      "outDir": "videos/have-historia-4/audio"
+    },
+    "have-5": {
+      "verb": "have",
+      "n": 5,
+      "title": "Have a Nice Day",
+      "lines": [
+        "Do you have breakfast every morning? - Yes, I have breakfast at seven.",
+        "Do you have lunch at the office? - Yes, I have lunch with Marta.",
+        "Shall we have dinner tonight? - Yes, let's have dinner at eight.",
+        "Do you have coffee after lunch? - Yes, I have coffee every day.",
+        "Do you have a shower in the morning? - Yes, I have a shower before work.",
+        "Can I have a seat here? - Of course, have a seat by the window.",
+        "Do we have a meeting today? - Yes, we have a meeting at ten.",
+        "Do you have a question for me? - Yes, I have a question about today.",
+        "Do you have a problem with the car? - No, I have no problem.",
+        "Do you have time tomorrow? - Yes, I have time in the afternoon.",
+        "Do we have to go now? - Yes, we have to go at six.",
+        "Are you going to have a party? - Yes, we'll have a party on Saturday."
+      ],
+      "outDir": "videos/have-historia-5/audio"
+    },
+    "come-1": {
+      "verb": "come",
+      "n": 1,
+      "title": "Coming Home",
+      "lines": [
+        "Every evening, I come home at six.",
+        "Marta comes in with Leo.",
+        "We come together to the door.",
+        "Leo comes with a big box.",
+        "I come here with Marta every day.",
+        "The bus comes through the old street.",
+        "We come along the river slowly.",
+        "I come up the stairs tired but happy.",
+        "Marta comes down with a warm tea.",
+        "Leo comes early on Fridays.",
+        "I never come late to dinner.",
+        "We come back home together at night."
+      ],
+      "outDir": "videos/come-historia-1/audio"
+    },
+    "come-2": {
+      "verb": "come",
+      "n": 2,
+      "title": "At the Office",
+      "lines": [
+        "Every morning, Leo comes to work before eight.",
+        "Marta comes in with coffee for everyone.",
+        "The boss comes first to the meeting.",
+        "I come here at nine with Leo.",
+        "Leo comes over to my desk with the list.",
+        "Marta comes through the glass door smiling.",
+        "We come together for the morning meeting.",
+        "Leo comes up with a new idea.",
+        "\"Come on, Leo, you can do it,\" Marta says.",
+        "A good name comes to mind at last.",
+        "I never come late to work.",
+        "At six, we all come home together."
+      ],
+      "outDir": "videos/come-historia-2/audio"
+    },
+    "come-3": {
+      "verb": "come",
+      "n": 3,
+      "title": "Visit to Don Luis",
+      "lines": [
+        "On Saturday, Don Luis says, \"Come over to my market.\"",
+        "We come in through the side door.",
+        "Marta comes with Leo and me.",
+        "We come along the fruit stalls slowly.",
+        "Don Luis comes here with oranges for us.",
+        "\"Come on, try one,\" he says.",
+        "We come together at his small table.",
+        "Leo comes early to help Don Luis.",
+        "I never come late on Saturdays.",
+        "At noon, we come back to the table.",
+        "Marta comes through with a full bag.",
+        "At night, we come home happy and full."
+      ],
+      "outDir": "videos/come-historia-3/audio"
+    },
+    "come-4": {
+      "verb": "come",
+      "n": 4,
+      "title": "Anna Comes to Visit",
+      "lines": [
+        "This week, Marta's sister comes over to visit.",
+        "She comes in with a small suitcase.",
+        "She comes up the stairs with Leo.",
+        "Marta comes down to open the door.",
+        "We come together in the kitchen.",
+        "Anna comes here every Thursday.",
+        "A good idea comes up at dinner.",
+        "\"Come on, Anna, sit with us,\" Marta says.",
+        "Anna comes along to the park with us.",
+        "She comes out of the café with juice.",
+        "A funny story comes to mind for Leo.",
+        "Tomorrow, we all come to work together early."
+      ],
+      "outDir": "videos/come-historia-4/audio"
+    },
+    "come-5": {
+      "verb": "come",
+      "n": 5,
+      "title": "Come on In",
+      "lines": [
+        "Do you come home at six? - Yes, I come home at six.",
+        "Do you come to work by bus? - Yes, I come to work by bus.",
+        "Shall we come in? - Yes, come in, please.",
+        "Do we come together on Saturdays? - Yes, we come together every week.",
+        "Can I come with you? - Of course, come with Marta and me.",
+        "Do you come here every day? - Yes, I come here every morning.",
+        "When do we come back? - We come back at five.",
+        "Should we come over tomorrow? - Yes, come over at noon.",
+        "Do you come early on Fridays? - Yes, I come early with Leo.",
+        "Do you ever come late? - No, I never come late.",
+        "Come on, are you ready? - Yes, let's go.",
+        "What comes to mind? - A good idea comes to mind."
+      ],
+      "outDir": "videos/come-historia-5/audio"
+    }
+  }
+}

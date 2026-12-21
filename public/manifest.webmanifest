@@ -1,0 +1,15 @@
+{
+  "name": "Verbos Madre · Nivel GET",
+  "short_name": "Verbos Madre",
+  "description": "Aprende inglés vivo con verbos madre: historias lentas, caza de chunks y frase propia.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8EC",
+  "theme_color": "#0E7C86",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
