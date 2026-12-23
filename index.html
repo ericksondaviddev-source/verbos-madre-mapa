@@ -945,7 +945,7 @@
               <div class="space-y-3 text-[15px] leading-[1.65] text-ink">
                 <template x-for="line in story.lines" :key="line.id">
                   <div class="pb-2.5 border-b border-sea/8 last:border-b-0 last:pb-0 flex items-start gap-2">
-                    <button type="button" @click="playLine(line)" aria-label="Escuchar línea" class="mt-0.5 w-7 h-7 shrink-0 rounded-full bg-sea/10 text-sea flex items-center justify-center hover:bg-sea/20 transition cursor-pointer">
+                    <button type="button" @click="playLine(line)" aria-label="Escuchar línea" class="mt-0.5 w-9 h-9 shrink-0 rounded-full bg-sea/10 text-sea flex items-center justify-center hover:bg-sea/20 transition cursor-pointer active:scale-95">
                       <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                     </button>
                     <div class="min-w-0">
@@ -1011,7 +1011,7 @@
                             type="button"
                             @click="playChunk(seg.chunkId)"
                             aria-label="Escuchar chunk"
-                            class="w-6 h-6 mr-1 rounded-full bg-coral/15 text-coral flex items-center justify-center hover:bg-coral/25 transition cursor-pointer align-middle"
+                            class="w-8 h-8 mr-1.5 rounded-full bg-coral/15 text-coral flex items-center justify-center hover:bg-coral/25 transition cursor-pointer align-middle active:scale-95"
                           >
                             <i data-lucide="volume-2" class="w-3 h-3"></i>
                           </button>
@@ -1053,7 +1053,7 @@
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <button type="button" @click="playChunk(lastHuntedChunk.id)" aria-label="Escuchar chunk" class="w-6 h-6 rounded-full bg-coral/15 text-coral flex items-center justify-center hover:bg-coral/25 transition cursor-pointer"><i data-lucide="volume-2" class="w-3 h-3"></i></button>
+                  <button type="button" @click="playChunk(lastHuntedChunk.id)" aria-label="Escuchar chunk" class="w-8 h-8 rounded-full bg-coral/15 text-coral flex items-center justify-center hover:bg-coral/25 transition cursor-pointer active:scale-95"><i data-lucide="volume-2" class="w-3 h-3"></i></button>
                   <span class="font-display font-bold text-base text-sea" x-text="lastHuntedChunk?.phrase"></span>
                   <span class="text-xs font-medium text-ink/70" x-text="'— ' + (lastHuntedChunk?.meaning || '')"></span>
                 </div>

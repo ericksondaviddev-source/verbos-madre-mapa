@@ -315,7 +315,10 @@ Alpine.data('verboMadreApp', () => ({
   playAudio(src, label) {
     if (!this.soundEnabled) return;
     const audio = new Audio(src);
-    audio.play().catch(() => {
+    audio.play().then(() => {
+      audioEngine.playTap();
+    }).catch(() => {
+      audioEngine.playTap();
       this.audioHint = `Audio de ${label} pendiente de generar con SpeechMA.`;
       clearTimeout(this._audioTimer);
       this._audioTimer = setTimeout(() => { this.audioHint = ''; }, 2600);
@@ -329,16 +332,20 @@ Alpine.data('verboMadreApp', () => ({
   },
 
   playLine(line) {
-    audioEngine.playTap();
-    if (!this.soundEnabled) return;
+    if (!this.soundEnabled) {
+      audioEngine.playTap();
+      return;
+    }
     const fallback = () => {
+      audioEngine.playTap();
       speak(line.plain).catch(() => this.flashAudioHint('Audio de la línea pendiente de generar.'));
     };
-    new Audio(this.lineAudioSrc(line)).play().catch(fallback);
+    new Audio(this.lineAudioSrc(line)).play().then(() => {
+      audioEngine.playTap();
+    }).catch(fallback);
   },
 
   playChunk(chunkId) {
-    audioEngine.playTap();
     this.playAudio(this.chunkAudioSrc(chunkId), 'el chunk');
   },
 
