@@ -54,13 +54,18 @@ function renderIcons() {
   createIcons({ icons: ICON_SET });
 }
 
-function getInitialYoutubeId(savedOverride) {
+
+const YOUTUBE_IDS_MAP = {"get-story-1":"Hmtr-LQzGjE","get-story-2":"NkO2AxeQoUs","get-story-3":"I0hyjLhfe-M","get-story-4":"SKY2jgjbFVQ","take-story-1":"_kZ2E1x7on8","take-story-2":"xLR4UIxYoyU","take-story-3":"umd0bMKh_x8","take-story-4":"JveZB44N5HY","take-story-5":"vybOFXttGUY","make-story-1":"4saiViQQO-M","make-story-2":"BhtYENxlXJI","make-story-3":"si8y_itekM8","make-story-4":"fmFdI8HuyBM","make-story-5":"V7osvQxwzfQ","go-story-1":"ZTKxJRUQwhs","go-story-2":"ELXEJnRmfn4","go-story-3":"61BHx5PqEh0","go-story-4":"jw5K95l6Zck","go-story-5":"ibxLB9Bttmw","do-story-1":"Q_37tse-Si4","do-story-2":"MozT00WT6Rw","do-story-3":"2Dvwaq4B4dg","do-story-4":"Yfdqy8FKz90","do-story-5":"2mU3Tvk8RCI","put-story-1":"OIvL1euZ-RE","put-story-2":"uAgCiEIMX5A","put-story-3":"4ZkqeiBzxC8","put-story-4":"ETinAC1U6-k","put-story-5":"86aHh0pJrvU","have-story-1":"kgIBB1QDeYM","have-story-2":"cvWMj__o_Bo","have-story-3":"fleAnIpxLCg","have-story-4":"pjQivig11zk","have-story-5":"NQaAbAxLGaI","come-story-1":"JVVmYc2SecU","come-story-2":"WMWjrEOxfGM","come-story-3":"Vo5fVj3kSCA","come-story-4":"aXNxYWItpNY","come-story-5":"ColNbuiCf2Y","contractions-story-1":"gGMfpJOl7C0","contractions-story-2":"OYCHb6Xfy4Q","contractions-story-3":"fsheUf_kR38","contractions-story-4":"6gVHfb0Achs","contractions-story-5":"pjOkqeqkueE"};
+
+function getInitialYoutubeId(savedOverride, storyId) {
   const params = new URLSearchParams(window.location.search);
   const queryId = (params.get('yt') || '').trim();
   if (/^[a-zA-Z0-9_-]{11}$/.test(queryId)) return queryId;
   if (/^[a-zA-Z0-9_-]{11}$/.test(savedOverride || '')) return savedOverride;
+  if (storyId && YOUTUBE_IDS_MAP[storyId]) return YOUTUBE_IDS_MAP[storyId];
   return DEFAULT_YOUTUBE_ID;
 }
+
 
 Alpine.data('verboMadreApp', () => ({
   view: 'map', // 'map' | 'mymap' | 'level'
@@ -143,7 +148,7 @@ Alpine.data('verboMadreApp', () => ({
       const idx = lvl.stories.findIndex((s) => s.id === this.progress.activeStoryId);
       if (idx >= 0) { this.levelId = lvl.id; this.storyIndex = idx; break; }
     }
-    this.youtubeId = getInitialYoutubeId(this.progress.youtubeIdOverride);
+    this.youtubeId = getInitialYoutubeId(this.progress.youtubeIdOverride, this.story.id);
     this.selectedChunkId = this.progress.mySentenceChunkId || this.story.chunks[0].id;
     this.sentenceDraft = this.progress.mySentence || '';
     this.progress.sentences = this.progress.sentences || [];

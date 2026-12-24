@@ -26,6 +26,7 @@ export const EXTRA_YOUTUBE_VIDEOS = [
 
 export const GET_STORY_1 = {
   id: 'get-story-1',
+  youtubeId: 'Hmtr-LQzGjE',
   title: 'A Slow Morning',
   subtitle: 'Inglés lento cotidiano · 12 chunks esenciales de GET',
   duration: '02:15',
@@ -295,7 +296,7 @@ function storyChunks(ids) {
   return ids.map((id) => GET_CHUNKS.find((chunk) => chunk.id === id));
 }
 
-function buildStory(id, title, subtitle, duration, chunkIds, rawLines) {
+function buildStory(id, title, subtitle, duration, chunkIds, rawLines, youtubeId) {
   const lines = rawLines.map(([lineId, plain, es, parts, pattern]) => ({
     id: lineId,
     plain,
